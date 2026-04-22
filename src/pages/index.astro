@@ -1,0 +1,561 @@
+---
+import Base from '../layouts/Base.astro';
+
+const MARKETS = [
+  { rank:1,  name:"High Table Gold Coin",    sym:"HITAB", universe:"John Wick",          change:-99.98, impliedVal:"$2,617 avg",  txCount:26, featured:true,  bg:"#d4af37", fg:"#1a1408" },
+  { rank:2,  name:"Nuka-Cola Cap",           sym:"NCC",   universe:"Fallout",             change:+22.10, impliedVal:"N/A",         txCount:0,  featured:false, bg:"#4ade80", fg:"#052e16" },
+  { rank:3,  name:"Galactic Credit",         sym:"GAL",   universe:"Star Wars",           change:+12.40, impliedVal:"N/A",         txCount:0,  featured:false, bg:"#f0cc5a", fg:"#1a1408" },
+  { rank:4,  name:"Beskar Ingot",            sym:"BSK",   universe:"The Mandalorian",     change:+5.70,  impliedVal:"N/A",         txCount:0,  featured:false, bg:"#94a3b8", fg:"#0f172a" },
+  { rank:5,  name:"Gold-Pressed Latinum",    sym:"GPL",   universe:"Star Trek DS9",       change:+0.30,  impliedVal:"N/A",         txCount:0,  featured:false, bg:"#34d399", fg:"#022c22" },
+  { rank:6,  name:"Septim",                  sym:"SEP",   universe:"The Elder Scrolls",   change:-1.20,  impliedVal:"N/A",         txCount:0,  featured:false, bg:"#60a5fa", fg:"#0c1a2e" },
+  { rank:7,  name:"Gringotts Galleon",       sym:"GNG",   universe:"Harry Potter",        change:-2.10,  impliedVal:"N/A",         txCount:0,  featured:false, bg:"#a265ff", fg:"#fff" },
+  { rank:8,  name:"Gold Dragon",             sym:"GLD",   universe:"Game of Thrones",     change:-8.30,  impliedVal:"N/A",         txCount:0,  featured:false, bg:"#fb923c", fg:"#fff" },
+  { rank:9,  name:"Ankh-Morpork Dollar",     sym:"AMD",   universe:"Discworld",           change:-34.50, impliedVal:"N/A",         txCount:0,  featured:false, bg:"#f472b6", fg:"#fff" },
+];
+---
+
+<Base title="Markets">
+  <main>
+
+    <!-- ── HERO STRIP ──────────────────────────────────────────────────── -->
+    <div class="hero-strip">
+      <div class="hero-inner">
+        <div class="hero-label mono">Fictional Currency Markets</div>
+        <h1 class="hero-h1">Tracking currencies that don't exist,<br/>in economies that are fictional.</h1>
+        <p class="hero-sub">
+          All valuations are derived from real-world service pricing — cleanup crews, tailors,
+          arms dealers, hotel stays. Not from any disclosed rate card.
+          <span class="hero-aside">The High Table does not sanction this exchange.</span>
+        </p>
+        <div class="hero-ctas">
+          <a href="/ledger" class="btn-primary">View HITAB Ledger →</a>
+          <span class="hero-stat"><span class="mono">26</span> transactions tracked</span>
+          <span class="hero-stat"><span class="mono">9</span> currencies indexed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ── FEATURED ASSET ────────────────────────────────────────────── -->
+      <section class="featured-section">
+        <div class="section-label">Most analyzed asset</div>
+        <div class="featured-card">
+          <div class="fc-left">
+            <div class="fc-coin-mark" id="featured-coin-mark"></div>
+            <div>
+              <div class="fc-title-row">
+                <h2 class="fc-name">High Table Gold Coin</h2>
+                <span class="fc-sym mono">HITAB</span>
+                <span class="fc-badge">Sanctioned</span>
+              </div>
+              <div class="fc-price mono">$2,617</div>
+              <div class="fc-change dn">↓ $14,482 (99.98%) vs. Sommelier ceiling</div>
+              <div class="fc-desc">
+                The only fictional currency with a fully audited on-screen transaction ledger.
+                26 canon transactions across 5 films and 1 TV series.
+                Value range: <strong>$18</strong> (bar drink) → <strong>$14,500</strong> (full arsenal).
+                805× spread. The coin is not mispriced. The coin is not priced.
+              </div>
+            </div>
+          </div>
+          <div class="fc-right">
+            <div class="fc-stats-grid">
+              <div class="fc-stat">
+                <div class="fc-stat-l">Melt value</div>
+                <div class="fc-stat-v mono">~$4,830</div>
+                <div class="fc-stat-s">1 troy oz gold · Apr 2026</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-l">Cheapest use</div>
+                <div class="fc-stat-v mono">$18</div>
+                <div class="fc-stat-s">Bar drink · Continental, 2014</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-l">Priciest use</div>
+                <div class="fc-stat-v mono">$14,500</div>
+                <div class="fc-stat-s">Sommelier arsenal · 2017</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-l">Transactions</div>
+                <div class="fc-stat-v mono">26</div>
+                <div class="fc-stat-s">Canon v1 · 5 films + TV</div>
+              </div>
+            </div>
+            <a href="/ledger" class="fc-ledger-btn">Open Full Ledger →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MARKETS TABLE ─────────────────────────────────────────────── -->
+      <section class="markets-section">
+        <div class="markets-header">
+          <div class="section-label">All markets</div>
+          <div class="markets-note">
+            Data is fictional. Changes are made up. None of this is real. HITAB is the only asset with actual research behind it.
+          </div>
+        </div>
+
+        <div class="markets-table-wrap">
+          <table class="markets-table">
+            <thead>
+              <tr>
+                <th style="width:40px">#</th>
+                <th>Name</th>
+                <th>Universe</th>
+                <th style="text-align:right">24h Change</th>
+                <th style="text-align:right">Implied Value</th>
+                <th style="text-align:right;width:100px">Transactions</th>
+                <th style="width:100px"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {MARKETS.map(m => {
+                const up = m.change >= 0;
+                return (
+                  <tr class:list={[{ featured: m.featured }]}>
+                    <td class="rank mono">{m.rank}</td>
+                    <td>
+                      <div class="asset-cell">
+                        <div class="asset-icon" style={`background:${m.bg};color:${m.fg}`}>
+                          {m.sym.slice(0,2)}
+                        </div>
+                        <div>
+                          <div class="asset-name">{m.name}</div>
+                          <div class="asset-sym mono">{m.sym}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="universe">{m.universe}</td>
+                    <td class:list={['change-cell mono', { up, dn: !up }]}>
+                      {up ? '+' : ''}{m.change.toFixed(2)}%
+                    </td>
+                    <td class="value-cell mono">{m.impliedVal}</td>
+                    <td class="tx-count-cell mono">
+                      {m.txCount > 0 ? m.txCount : <span class="none">—</span>}
+                    </td>
+                    <td class="action-cell">
+                      {m.featured
+                        ? <a href="/ledger" class="view-btn">View Ledger →</a>
+                        : <span class="view-btn-dead" title="Not researched. Probably never will be.">No data</span>
+                      }
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="markets-footer-note">
+          <span class="mono" style="color:var(--accent-hi)">HITAB</span> is the only asset with real research. Everything else has a made-up 24h change and no transactions.
+          If you'd like to contribute ledger data for another fictional currency, the answer is no — but it's sweet that you asked.
+        </div>
+      </section>
+
+    </div>
+  </main>
+</Base>
+
+<style is:global>
+  /* Coin mark on featured card */
+  #featured-coin-mark {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 32%, #ffe49a, #f0cc5a 35%, #d4af37 60%, #6b5319 100%);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.4),
+      0 6px 24px rgba(212,175,55,0.3),
+      inset -2px -3px 8px rgba(0,0,0,0.25),
+      inset 1px 2px 4px rgba(255,235,160,0.35);
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #featured-coin-mark::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(58,44,14,0.45);
+  }
+
+  #featured-coin-mark svg {
+    width: 38px;
+    height: 38px;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+
+<style>
+  main { position: relative; z-index: 1; }
+
+  /* ── HERO ─────────────────────────────────────────────────────────────── */
+  .hero-strip {
+    border-bottom: 1px solid var(--border);
+    padding: 56px 28px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-strip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 600px 300px at 80% 50%, rgba(212,175,55,0.04), transparent);
+    pointer-events: none;
+  }
+
+  .hero-inner { max-width: 680px; }
+
+  .hero-label {
+    font-size: 11px;
+    color: var(--accent-hi);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .hero-h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 560px;
+  }
+
+  .hero-aside {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-faint);
+    font-style: italic;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .hero-stat .mono {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── WRAP ─────────────────────────────────────────────────────────────── */
+  .wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    color: var(--text-faint);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 16px;
+  }
+
+  /* ── FEATURED CARD ────────────────────────────────────────────────────── */
+  .featured-section { padding: 40px 0 0; }
+
+  .featured-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .fc-left { display: flex; gap: 20px; align-items: flex-start; }
+
+  .fc-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .fc-name { font-size: 24px; font-weight: 600; letter-spacing: -0.4px; }
+
+  .fc-sym {
+    font-size: 13px;
+    color: var(--text-faint);
+    font-weight: 500;
+  }
+
+  .fc-badge {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(212,175,55,0.15);
+    color: var(--accent-hi);
+    border: 1px solid rgba(212,175,55,0.3);
+    font-weight: 600;
+  }
+
+  .fc-price {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .fc-change {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .fc-change.dn { color: var(--red); }
+  .fc-change.up { color: var(--green); }
+
+  .fc-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .fc-desc strong { color: var(--accent-hi); font-weight: 600; }
+
+  .fc-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .fc-stat {
+    background: var(--surface-2);
+    padding: 12px 14px;
+  }
+
+  .fc-stat-l {
+    font-size: 10px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .fc-stat-v {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .fc-stat-s {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .fc-ledger-btn {
+    display: block;
+    width: 100%;
+    padding: 11px;
+    background: var(--accent);
+    color: #1a1408;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 16px var(--accent-glow);
+    transition: background 0.15s, transform 0.15s;
+  }
+
+  .fc-ledger-btn:hover {
+    background: var(--accent-hi);
+    transform: translateY(-1px);
+  }
+
+  /* ── MARKETS TABLE ────────────────────────────────────────────────────── */
+  .markets-section { padding: 48px 0 0; }
+
+  .markets-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 0;
+  }
+
+  .markets-note {
+    font-size: 11px;
+    color: var(--text-faint);
+    max-width: 480px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  .markets-table-wrap {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-top: 16px;
+  }
+
+  .markets-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .markets-table thead th {
+    text-align: left;
+    padding: 11px 20px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-faint);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .markets-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .markets-table tbody tr:last-child td { border-bottom: none; }
+  .markets-table tbody tr:hover { background: var(--surface-2); }
+
+  .markets-table tbody tr.featured {
+    background: rgba(212,175,55,0.04);
+  }
+
+  .markets-table tbody tr.featured:hover {
+    background: rgba(212,175,55,0.07);
+  }
+
+  .rank { color: var(--text-faint); font-size: 12px; }
+
+  .asset-cell { display: flex; align-items: center; gap: 12px; }
+
+  .asset-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'Geist Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  .asset-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .asset-sym  { font-size: 11px; color: var(--text-faint); margin-top: 1px; }
+
+  .universe { font-size: 12px; color: var(--text-dim); }
+
+  .change-cell { text-align: right; font-weight: 600; }
+  .change-cell.up { color: var(--green); }
+  .change-cell.dn { color: var(--red); }
+
+  .value-cell   { text-align: right; color: var(--text-dim); }
+  .tx-count-cell { text-align: right; }
+  .tx-count-cell .none { color: var(--text-faint); }
+
+  .action-cell { text-align: right; }
+
+  .view-btn {
+    font-size: 12px;
+    color: var(--accent-hi);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 6px;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .view-btn:hover { background: rgba(212,175,55,0.18); }
+
+  .view-btn-dead {
+    font-size: 12px;
+    color: var(--text-faint);
+    cursor: help;
+  }
+
+  .markets-footer-note {
+    padding: 14px 20px;
+    font-size: 12px;
+    color: var(--text-faint);
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+    background: var(--bg-2);
+    border-radius: 0 0 14px 14px;
+    margin-top: -1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .featured-card { grid-template-columns: 1fr; }
+    .fc-right { border-top: 1px solid var(--border); padding-top: 20px; }
+    .markets-table .universe,
+    .markets-table .value-cell { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .hero-strip { padding: 36px 16px; }
+    .wrap { padding: 0 16px; }
+    .markets-header { flex-direction: column; gap: 8px; }
+    .markets-note { text-align: left; }
+  }
+</style>
+
+<script is:inline>
+// Inject the coin logo into the featured card mark
+(function() {
+  const LOGO_LARGE = `<svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="21" cy="21" r="18" stroke="#5a3e0a" stroke-width="1.8"/>
+    <circle cx="21" cy="21" r="10" stroke="#5a3e0a" stroke-width="1.2" opacity="0.7"/>
+    ${Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;return `<circle cx="${(21+14.5*Math.cos(a)).toFixed(2)}" cy="${(21+14.5*Math.sin(a)).toFixed(2)}" r="2.2" fill="#4a3208"/>`;}).join('')}
+    <text x="21" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3208" font-family="Geist Mono,monospace" letter-spacing="1">HT</text>
+  </svg>`;
+  const el = document.getElementById('featured-coin-mark');
+  if (el) el.innerHTML = LOGO_LARGE;
+})();
+</script>

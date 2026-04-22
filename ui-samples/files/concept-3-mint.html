@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>THE MINT · Casablanca Control Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Special+Elite&family=Major+Mono+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --panel: #2b2016;
+    --panel-dark: #1c140c;
+    --panel-darker: #110a05;
+    --brass: #b8922d;
+    --brass-bright: #e5c56b;
+    --brass-dark: #6b5319;
+    --brass-shadow: #3a2c0d;
+    --rivet: #4a3918;
+    --cream: #f2e4c0;
+    --cream-dim: #c9b88c;
+    --ink: #1a0d05;
+    --wax: #8a2018;
+    --wax-bright: #b83028;
+    --green-lamp: #4a9a5a;
+    --red-lamp: #c23a2a;
+    --amber-lamp: #d4a020;
+    --paper: #e8dcb8;
+    --paper-shadow: #a8946b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #0a0604;
+    min-height: 100vh;
+    font-family: 'Special Elite', monospace;
+    color: var(--cream);
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 50% 30%, #1a120a 0%, #0a0604 70%),
+      #0a0604;
+    padding: 24px;
+  }
+
+  /* SCENE WRAPPER — the whole thing reads as a physical control console */
+  .console {
+    max-width: 1280px;
+    margin: 0 auto;
+    background:
+      radial-gradient(ellipse at 30% 20%, #3a2b18 0%, #2b2016 40%, #1c140c 90%);
+    border: 2px solid var(--brass-dark);
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow:
+      0 0 0 1px #000 inset,
+      0 0 80px rgba(184,146,45,0.08),
+      0 40px 100px rgba(0,0,0,0.8),
+      inset 0 1px 0 rgba(229,197,107,0.15);
+    position: relative;
+  }
+  /* Console texture */
+  .console::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 0 0.03  0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    pointer-events: none;
+    border-radius: 8px;
+    mix-blend-mode: overlay;
+    opacity: 0.55;
+  }
+
+  /* Rivet utility: four corner rivets on any panel */
+  .rivets { position: relative; }
+  .rivets::before, .rivets::after,
+  .rivets > .rvt-br, .rivets > .rvt-bl {
+    content: '';
+    position: absolute;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 35% 30%, #d4b35a 0%, #8a6a1a 55%, #3a2c0d 100%);
+    box-shadow:
+      inset 0 1px 1px rgba(255,230,160,0.6),
+      inset 0 -1px 1px rgba(0,0,0,0.5),
+      0 1px 2px rgba(0,0,0,0.6);
+    z-index: 2;
+  }
+  .rivets::before { top: 6px; left: 6px; }
+  .rivets::after { top: 6px; right: 6px; }
+  .rivets > .rvt-bl { bottom: 6px; left: 6px; }
+  .rivets > .rvt-br { bottom: 6px; right: 6px; }
+
+  /* HEADER — brass nameplate */
+  .nameplate {
+    background:
+      linear-gradient(180deg, #d4b35a 0%, #a8852a 40%, #6b5319 100%);
+    border: 1.5px solid #3a2c0d;
+    padding: 22px 32px 20px;
+    position: relative;
+    margin-bottom: 24px;
+    box-shadow:
+      inset 0 2px 3px rgba(255,240,180,0.5),
+      inset 0 -2px 4px rgba(58,44,13,0.6),
+      0 4px 0 var(--brass-shadow),
+      0 8px 16px rgba(0,0,0,0.5);
+    border-radius: 3px;
+  }
+  .nameplate::after {
+    content: '';
+    position: absolute; inset: 5px;
+    border: 1px solid rgba(58,44,13,0.4);
+    pointer-events: none;
+    border-radius: 1px;
+  }
+  .nameplate .kicker {
+    font-family: 'Major Mono Display', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: var(--ink);
+    text-align: center;
+    opacity: 0.8;
+    margin-bottom: 4px;
+  }
+  .nameplate .title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 46px;
+    letter-spacing: 4px;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1;
+    font-style: italic;
+    text-shadow: 1px 1px 0 rgba(255,240,180,0.25);
+  }
+  .nameplate .sub {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--ink);
+    text-align: center;
+    margin-top: 8px;
+    opacity: 0.8;
+  }
+  .nameplate .latin {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink);
+    text-align: center;
+    margin-top: 12px;
+    letter-spacing: 2px;
+    opacity: 0.9;
+  }
+  .nameplate .latin::before, .nameplate .latin::after { content: ' ✦ '; opacity: 0.6; }
+
+  /* Status lamp strip */
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--brass-shadow);
+    border: 1.5px solid var(--brass-shadow);
+    margin-bottom: 24px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .status-cell {
+    background:
+      linear-gradient(180deg, #332518 0%, #1c140c 100%);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+  }
+  .lamp {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #1a0f08;
+    border: 1.5px solid #3a2c0d;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8), inset 0 -1px 1px rgba(100,70,30,0.3);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .lamp::after {
+    content: ''; position: absolute;
+    top: 2px; left: 3px; width: 5px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+  }
+  .lamp.on-green {
+    background: radial-gradient(circle at 35% 30%, #a8e29c, #4a9a5a 60%, #1a3a24);
+    box-shadow: 0 0 10px rgba(74,154,90,0.8), inset 0 1px 2px rgba(200,255,180,0.6);
+  }
+  .lamp.on-red {
+    background: radial-gradient(circle at 35% 30%, #ff8a7a, #c23a2a 60%, #4a1008);
+    box-shadow: 0 0 10px rgba(194,58,42,0.8), inset 0 1px 2px rgba(255,200,180,0.6);
+    animation: pulse-red 1.8s ease-in-out infinite;
+  }
+  .lamp.on-amber {
+    background: radial-gradient(circle at 35% 30%, #ffdc88, #d4a020 60%, #5a3c0a);
+    box-shadow: 0 0 8px rgba(212,160,32,0.7), inset 0 1px 2px rgba(255,240,180,0.6);
+  }
+  @keyframes pulse-red {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(0.7); }
+  }
+  .status-cell .label {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--brass-bright);
+    text-transform: uppercase;
+  }
+  .status-cell .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--cream);
+    font-weight: 700;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* MAIN LAYOUT */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  /* STRIP CHART RECORDER — the "price chart" */
+  .chart-housing {
+    background: linear-gradient(180deg, #3a2b18 0%, #2b2016 100%);
+    border: 2px solid var(--brass-dark);
+    border-radius: 6px;
+    padding: 18px;
+    position: relative;
+    box-shadow:
+      inset 0 2px 4px rgba(0,0,0,0.6),
+      inset 0 -1px 2px rgba(229,197,107,0.1);
+  }
+  .chart-housing .head-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .chart-housing .head-row .name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--brass-bright);
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+  .chart-housing .head-row .sub {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    color: var(--cream-dim);
+    letter-spacing: 1.5px;
+  }
+
+  .paper-tape {
+    background:
+      repeating-linear-gradient(0deg,
+        var(--paper) 0px, var(--paper) 23px,
+        rgba(168,148,107,0.35) 23px, rgba(168,148,107,0.35) 24px),
+      repeating-linear-gradient(90deg,
+        var(--paper) 0px, var(--paper) 38px,
+        rgba(168,148,107,0.25) 38px, rgba(168,148,107,0.25) 39px),
+      var(--paper);
+    border: 1.5px solid #6b5a38;
+    border-radius: 2px;
+    padding: 12px 16px;
+    position: relative;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.3), 0 2px 4px rgba(0,0,0,0.4);
+    overflow: hidden;
+  }
+  .paper-tape::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.4  0 0 0 0 0.2  0 0 0 0.15 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+  }
+  .paper-tape svg { width: 100%; height: 280px; display: block; position: relative; z-index: 1; }
+
+  .chart-legend-row {
+    display: flex;
+    gap: 22px;
+    margin-top: 14px;
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    letter-spacing: 1px;
+  }
+  .chart-legend-row .k { display: flex; align-items: center; gap: 8px; }
+  .chart-legend-row .sw { width: 18px; height: 2px; }
+  .chart-legend-row .sw.red { background: var(--wax); height: 3px; }
+
+  /* COUNTER BANK — mechanical split-flap / nixie style */
+  .counter-bank {
+    background: linear-gradient(180deg, #3a2b18 0%, #2b2016 100%);
+    border: 2px solid var(--brass-dark);
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .counter-bank h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--brass-bright);
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--brass-dark);
+  }
+  .counter-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #4a3918;
+  }
+  .counter-row:last-child { border-bottom: none; }
+  .counter-row .label {
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .counter-row .label em {
+    display: block;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    font-size: 10px;
+    color: var(--paper-shadow);
+    letter-spacing: 0.5px;
+    text-transform: none;
+    margin-top: 2px;
+  }
+  .digits {
+    display: flex; gap: 2px;
+  }
+  .digit {
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(180deg, #0a0604 0%, #1a0f08 49%, #0a0604 50%, #1a0f08 100%);
+    border: 1px solid #3a2c0d;
+    border-radius: 2px;
+    color: var(--brass-bright);
+    font-family: 'Major Mono Display', monospace;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: inset 0 0 6px rgba(229,197,107,0.25), 0 1px 0 #000;
+    text-shadow: 0 0 6px rgba(229,197,107,0.6);
+    position: relative;
+  }
+  .digit::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: rgba(0,0,0,0.8);
+  }
+
+  /* LEDGER MANIFEST — a page from Berrada's book */
+  .manifest {
+    background: linear-gradient(180deg, #3a2b18 0%, #2b2016 100%);
+    border: 2px solid var(--brass-dark);
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  }
+  .manifest h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--brass-bright);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .manifest .mansub {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cream-dim);
+    text-align: center;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--brass-dark);
+  }
+
+  .manifest-sheet {
+    background:
+      repeating-linear-gradient(0deg,
+        var(--paper) 0px, var(--paper) 27px,
+        rgba(138,120,80,0.4) 27px, rgba(138,120,80,0.4) 28px);
+    border: 1px solid #6b5a38;
+    padding: 0;
+    border-radius: 2px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.15), 0 2px 6px rgba(0,0,0,0.3);
+    color: var(--ink);
+    position: relative;
+    max-height: 580px;
+    overflow-y: auto;
+  }
+  .manifest-sheet::-webkit-scrollbar { width: 8px; }
+  .manifest-sheet::-webkit-scrollbar-thumb { background: #6b5a38; border-radius: 4px; }
+  .manifest-sheet::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+
+  .manifest-sheet::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.1  0 0 0 0.18 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+
+  .manifest-entry {
+    padding: 8px 14px 8px 52px;
+    position: relative;
+    border-bottom: 1px solid rgba(138,120,80,0.3);
+    z-index: 1;
+    min-height: 56px;
+  }
+  .manifest-entry:last-child { border-bottom: none; }
+  .manifest-entry .year-stamp {
+    position: absolute;
+    left: 8px; top: 8px;
+    width: 36px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--wax);
+    line-height: 1;
+    text-align: center;
+    border: 1.5px solid var(--wax);
+    padding: 4px 2px 3px;
+    font-style: italic;
+    background: rgba(255,255,255,0.15);
+  }
+  .manifest-entry .year-stamp .id {
+    display: block;
+    font-family: 'Special Elite', monospace;
+    font-size: 8px;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 1px;
+    margin-top: 2px;
+    color: var(--wax);
+  }
+  .manifest-entry .flow {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+    line-height: 1.35;
+  }
+  .manifest-entry .flow .arrow { color: var(--wax); font-weight: bold; margin: 0 4px; }
+  .manifest-entry .desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: #3a2816;
+    margin-top: 3px;
+  }
+  .manifest-entry .right-mark {
+    position: absolute;
+    right: 12px; top: 10px;
+    text-align: center;
+  }
+  .manifest-entry .coin-amt {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1;
+    font-style: italic;
+  }
+  .manifest-entry .coin-amt.big { color: var(--wax); }
+  .manifest-entry .coin-unit {
+    display: block;
+    font-family: 'Special Elite', monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #6b5a38;
+    margin-top: 2px;
+  }
+  .manifest-entry .coin-unk {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #8a6a1a;
+  }
+
+  /* Wax seals for confidence */
+  .wax-seal {
+    position: absolute;
+    right: 12px; bottom: 8px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--wax-bright), var(--wax) 55%, #5a1008 100%);
+    border: 1px solid #3a0805;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.3), 0 1px 2px rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: #f0d8d0;
+    font-size: 12px;
+    font-style: italic;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+    transform: rotate(-8deg);
+  }
+  .wax-seal.v { background: radial-gradient(circle at 35% 30%, #c05040, #8a2018 55%, #4a0a05 100%); }
+  .wax-seal.i { background: radial-gradient(circle at 35% 30%, #d8a840, #a07818 55%, #5a3c0a 100%); color: #1a0d05; }
+  .wax-seal.r { background: radial-gradient(circle at 35% 30%, #a88840, #7a5818 55%, #3a2c0a 100%); color: #f0e0b8; }
+  .wax-seal.u { background: radial-gradient(circle at 35% 30%, #8a6a50, #4a3820 55%, #1a1008 100%); color: #d0b890; }
+  .wax-seal.x { background: radial-gradient(circle at 35% 30%, #606060, #303030 55%, #101010 100%); color: #a0a0a0; }
+
+  /* TOP-RIGHT CARD: Casablanca diagram */
+  .origin-card {
+    background: linear-gradient(180deg, #3a2b18 0%, #2b2016 100%);
+    border: 2px solid var(--brass-dark);
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    margin-bottom: 24px;
+  }
+  .origin-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--brass-bright);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .origin-card .line {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--cream-dim);
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--brass-dark);
+    margin-bottom: 14px;
+  }
+  .origin-diagram {
+    background: var(--paper);
+    border: 1px solid #6b5a38;
+    padding: 14px;
+    border-radius: 2px;
+    position: relative;
+    box-shadow: inset 0 0 16px rgba(0,0,0,0.12);
+  }
+  .origin-diagram svg { width: 100%; height: 180px; display: block; }
+  .origin-notes {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    margin-top: 12px;
+    text-align: center;
+  }
+  .origin-notes strong { color: var(--brass-bright); font-weight: 700; }
+
+  /* TWO-COL top row variant for Mint overview */
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  /* PRESS STATUS gauge */
+  .press-gauge {
+    background: linear-gradient(180deg, #3a2b18 0%, #2b2016 100%);
+    border: 2px solid var(--brass-dark);
+    border-radius: 6px;
+    padding: 18px;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+  }
+  .press-gauge h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--brass-bright);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--brass-dark);
+  }
+  .gauge-wrap { display: flex; justify-content: center; flex: 1; align-items: center; }
+  .gauge-wrap svg { width: 220px; height: 140px; }
+
+  .gauge-readout {
+    text-align: center;
+    margin-top: 8px;
+  }
+  .gauge-readout .val {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--brass-bright);
+  }
+  .gauge-readout .lbl {
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cream-dim);
+    margin-top: 2px;
+  }
+
+  /* FOOTER — stamp row */
+  .stamp-row {
+    display: flex;
+    justify-content: center;
+    gap: 42px;
+    margin-top: 8px;
+    padding: 24px 0 8px;
+    border-top: 2px dashed var(--brass-dark);
+    flex-wrap: wrap;
+  }
+  .stamp {
+    border: 2.5px solid var(--wax);
+    color: var(--wax);
+    padding: 8px 18px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 2.5px;
+    font-style: italic;
+    transform: rotate(-4deg);
+    opacity: 0.85;
+    background: rgba(138,32,24,0.05);
+    text-transform: uppercase;
+  }
+  .stamp:nth-child(2) { transform: rotate(3deg); }
+  .stamp:nth-child(3) { transform: rotate(-2deg); }
+  .stamp:nth-child(4) { transform: rotate(5deg); }
+  .stamp small { font-family: 'Special Elite', monospace; font-size: 9px; letter-spacing: 1px; font-style: normal; display: block; text-align: center; margin-top: 3px; font-weight: 400; }
+
+  /* Toggle controls — chunky brass toggle switches */
+  .switch-bank {
+    display: flex; gap: 18px; justify-content: center;
+    margin: 12px 0 4px;
+    flex-wrap: wrap;
+  }
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: linear-gradient(180deg, #1a100a, #0a0604);
+    border: 1px solid var(--brass-dark);
+    border-radius: 3px;
+    font-family: 'Special Elite', monospace;
+    font-size: 10px;
+    color: var(--cream-dim);
+    letter-spacing: 1.5px;
+  }
+  .switch .lamp { width: 10px; height: 10px; }
+  .switch .toggle {
+    width: 20px; height: 10px;
+    background: linear-gradient(180deg, var(--brass-bright), var(--brass) 50%, var(--brass-dark));
+    border: 1px solid #3a2c0d;
+    border-radius: 2px;
+    position: relative;
+    box-shadow: inset 0 1px 1px rgba(255,240,180,0.5);
+  }
+
+  @media (max-width: 1000px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; }
+    .status-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="console">
+
+  <!-- NAMEPLATE -->
+  <div class="nameplate rivets">
+    <span class="rvt-bl"></span><span class="rvt-br"></span>
+    <div class="kicker">☰ HIGH TABLE — OFFICIAL ISSUANCE ☰</div>
+    <div class="title">THE MINT</div>
+    <div class="sub">CASABLANCA · CONTROL PANEL · MMI PRESS № 001</div>
+    <div class="latin">Ex Unitae Vires</div>
+  </div>
+
+  <!-- STATUS LAMPS -->
+  <div class="status-strip">
+    <div class="status-cell rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <div class="lamp on-green"></div>
+      <div>
+        <div class="label">Press Status</div>
+        <div class="value">OPERATIONAL</div>
+      </div>
+    </div>
+    <div class="status-cell rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <div class="lamp on-amber"></div>
+      <div>
+        <div class="label">Au Bar Feed</div>
+        <div class="value">$4,830/oz</div>
+      </div>
+    </div>
+    <div class="status-cell rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <div class="lamp on-green"></div>
+      <div>
+        <div class="label">Mintmaster</div>
+        <div class="value">BERRADA</div>
+      </div>
+    </div>
+    <div class="status-cell rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <div class="lamp on-red"></div>
+      <div>
+        <div class="label">Counterfeit</div>
+        <div class="value">VIGILANT</div>
+      </div>
+    </div>
+    <div class="status-cell rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <div class="lamp on-amber"></div>
+      <div>
+        <div class="label">Ledger Coverage</div>
+        <div class="value">76 PCT</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP ROW: STRIP-CHART + ORIGIN DIAGRAM -->
+  <div class="row-2">
+
+    <div class="chart-housing rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <div class="head-row">
+        <div class="name">STRIP CHART — Au spot × coin issuance</div>
+        <div class="sub">A.D. 2014 — 2026</div>
+      </div>
+      <div class="paper-tape" id="strip-chart"></div>
+      <div class="chart-legend-row">
+        <div class="k"><span class="sw" style="background:#1a0d05"></span> gold spot ink trace</div>
+        <div class="k"><span class="sw red"></span> coin issuance ·red ink</div>
+        <div class="k"><span class="sw" style="background:#8a2018"></span> press-event stamp</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="press-gauge rivets">
+        <span class="rvt-bl"></span><span class="rvt-br"></span>
+        <h3>Output Peg — Coin : Favor</h3>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 140">
+            <defs>
+              <radialGradient id="face" cx="50%" cy="90%" r="90%">
+                <stop offset="0%" stop-color="#f2e4c0"/>
+                <stop offset="70%" stop-color="#d8c28e"/>
+                <stop offset="100%" stop-color="#a89060"/>
+              </radialGradient>
+            </defs>
+            <!-- Outer brass bezel -->
+            <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="#6b5319" stroke-width="8"/>
+            <path d="M 20 120 A 90 90 0 0 1 200 120" fill="none" stroke="#b8922d" stroke-width="4"/>
+            <!-- Face -->
+            <path d="M 30 120 A 80 80 0 0 1 190 120 L 190 120 L 30 120 Z" fill="url(#face)" stroke="#6b5319" stroke-width="1"/>
+            <!-- Tick marks -->
+            <g stroke="#1a0d05" stroke-width="1.5" fill="#1a0d05">
+              <line x1="35" y1="120" x2="42" y2="120"/>
+              <line x1="46" y1="78" x2="52" y2="82"/>
+              <line x1="74" y1="48" x2="78" y2="54"/>
+              <line x1="110" y1="38" x2="110" y2="46"/>
+              <line x1="146" y1="48" x2="142" y2="54"/>
+              <line x1="174" y1="78" x2="168" y2="82"/>
+              <line x1="185" y1="120" x2="178" y2="120"/>
+            </g>
+            <text x="30" y="135" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-size="9" text-anchor="middle">0</text>
+            <text x="110" y="32" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="11" text-anchor="middle">1:1</text>
+            <text x="190" y="135" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-size="9" text-anchor="middle">∞</text>
+            <!-- Danger zone arc (right side) -->
+            <path d="M 155 55 A 80 80 0 0 1 185 120" fill="none" stroke="#8a2018" stroke-width="3" opacity="0.6"/>
+            <!-- Needle — slightly off center (JW009 is skewing right) -->
+            <g transform="rotate(-3 110 120)">
+              <polygon points="110,120 108,48 110,40 112,48" fill="#1a0d05"/>
+              <circle cx="110" cy="120" r="7" fill="#6b5319" stroke="#1a0d05" stroke-width="1.5"/>
+              <circle cx="110" cy="120" r="2" fill="#1a0d05"/>
+            </g>
+            <text x="110" y="108" fill="#1a0d05" font-family="Special Elite" font-size="7" text-anchor="middle" letter-spacing="1">ONE.FAVOR</text>
+          </svg>
+        </div>
+        <div class="gauge-readout">
+          <div class="val">HOLDING</div>
+          <div class="lbl">1 coin · 1 favor · convention stable</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN: MANIFEST + COUNTER BANK -->
+  <div class="main-grid">
+
+    <div class="manifest rivets">
+      <span class="rvt-bl"></span><span class="rvt-br"></span>
+      <h3>Issuance Manifest</h3>
+      <div class="mansub">CANON LEDGER · BOUND VOLUME I · ENTRIES 001—025</div>
+      <div class="manifest-sheet" id="manifest-sheet"></div>
+    </div>
+
+    <div>
+
+      <div class="counter-bank rivets" style="margin-bottom: 24px;">
+        <span class="rvt-bl"></span><span class="rvt-br"></span>
+        <h3>Mechanical Counters</h3>
+
+        <div class="counter-row">
+          <div class="label">Total Coins Issued
+            <em>across ledgered transactions</em>
+          </div>
+          <div class="digits" id="c-total"></div>
+        </div>
+        <div class="counter-row">
+          <div class="label">Transactions Logged
+            <em>inclusive of reference entries</em>
+          </div>
+          <div class="digits" id="c-tx"></div>
+        </div>
+        <div class="counter-row">
+          <div class="label">Largest Single Tx
+            <em>JW001 · twelve-body cleanup</em>
+          </div>
+          <div class="digits" id="c-max"></div>
+        </div>
+        <div class="counter-row">
+          <div class="label">Mean Coin·per·Service
+            <em>asymmetry ratio, excl. ref</em>
+          </div>
+          <div class="digits" id="c-mean"></div>
+        </div>
+        <div class="counter-row">
+          <div class="label">Melt-Value — 2014 Tape
+            <em>JW001 valuation at Au release spot</em>
+          </div>
+          <div class="digits" id="c-1"></div>
+        </div>
+        <div class="counter-row">
+          <div class="label">Melt-Value — 2026 Tape
+            <em>same twelve coins, today</em>
+          </div>
+          <div class="digits" id="c-2"></div>
+        </div>
+      </div>
+
+      <div class="origin-card rivets">
+        <span class="rvt-bl"></span><span class="rvt-br"></span>
+        <h3>Press Provenance</h3>
+        <div class="line">SINGLE-POINT SUPPLY · CONSTRAINT</div>
+        <div class="origin-diagram">
+          <svg viewBox="0 0 340 180">
+            <!-- node: NYC 1970s press -->
+            <g>
+              <rect x="10" y="60" width="90" height="60" fill="none" stroke="#1a0d05" stroke-width="1.5"/>
+              <text x="55" y="54" text-anchor="middle" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-size="11" font-weight="700">NYC · 1970s</text>
+              <text x="55" y="85" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">Cormac-era</text>
+              <text x="55" y="100" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">Continental</text>
+              <text x="55" y="115" text-anchor="middle" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="11">PRESS</text>
+            </g>
+            <!-- heist -->
+            <g>
+              <path d="M 100 90 L 135 90" stroke="#8a2018" stroke-width="2"/>
+              <polygon points="135,90 128,86 128,94" fill="#8a2018"/>
+              <text x="117" y="82" text-anchor="middle" fill="#8a2018" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="10">NYE HEIST</text>
+              <text x="117" y="105" text-anchor="middle" fill="#8a2018" font-family="Special Elite" font-size="8">Frankie Scott</text>
+            </g>
+            <!-- node: interim -->
+            <g>
+              <rect x="135" y="60" width="80" height="60" fill="none" stroke="#1a0d05" stroke-width="1" stroke-dasharray="4,3"/>
+              <text x="175" y="85" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">transfer</text>
+              <text x="175" y="100" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">decades</text>
+              <text x="175" y="115" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">unknown</text>
+            </g>
+            <!-- connector -->
+            <path d="M 215 90 L 240 90" stroke="#1a0d05" stroke-width="1.5"/>
+            <polygon points="240,90 233,86 233,94" fill="#1a0d05"/>
+            <!-- node: casablanca mint -->
+            <g>
+              <rect x="240" y="60" width="90" height="60" fill="#8a2018" fill-opacity="0.15" stroke="#1a0d05" stroke-width="1.5"/>
+              <text x="285" y="54" text-anchor="middle" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-size="11" font-weight="700">CASABLANCA</text>
+              <text x="285" y="85" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">Berrada</text>
+              <text x="285" y="100" text-anchor="middle" fill="#1a0d05" font-family="Special Elite" font-size="9">Master of</text>
+              <text x="285" y="115" text-anchor="middle" fill="#1a0d05" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="11">THE MINT</text>
+            </g>
+            <!-- axis -->
+            <line x1="10" y1="148" x2="330" y2="148" stroke="#1a0d05" stroke-width="1"/>
+            <text x="15" y="162" fill="#1a0d05" font-family="Special Elite" font-size="8">~1970</text>
+            <text x="170" y="162" text-anchor="middle" fill="#8a2018" font-family="Special Elite" font-size="8">▲ supply discontinuity</text>
+            <text x="320" y="162" text-anchor="end" fill="#1a0d05" font-family="Special Elite" font-size="8">2026</text>
+            <!-- Coin glyphs showering from Casablanca -->
+            <g fill="#b8922d" stroke="#6b5319" stroke-width="0.5">
+              <circle cx="255" cy="135" r="3"/><circle cx="268" cy="140" r="3"/><circle cx="281" cy="135" r="3"/><circle cx="294" cy="140" r="3"/><circle cx="307" cy="135" r="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="origin-notes">
+          Every coin in every scene traces to <strong>one press</strong>.<br/>
+          Stolen in a 1970s heist. Now operated by Berrada in Casablanca.<br/>
+          <em>No second source exists.</em>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SWITCH BANK -->
+  <div class="switch-bank">
+    <div class="switch"><div class="lamp on-green"></div> VERIFIED <div class="toggle"></div></div>
+    <div class="switch"><div class="lamp on-amber"></div> IMPLIED <div class="toggle"></div></div>
+    <div class="switch"><div class="lamp on-amber" style="filter: brightness(0.7)"></div> REPORTED <div class="toggle"></div></div>
+    <div class="switch"><div class="lamp on-red"></div> UNCERTAIN <div class="toggle"></div></div>
+    <div class="switch"><div class="lamp"></div> REFERENCE <div class="toggle"></div></div>
+  </div>
+
+  <!-- STAMP FOOTER -->
+  <div class="stamp-row">
+    <div class="stamp">VIDI<small>EX SIGILLO</small></div>
+    <div class="stamp">APPROBATUM<small>MAGISTRUM MONETÆ</small></div>
+    <div class="stamp">№ 001 / 001<small>SINGLE PRESS</small></div>
+    <div class="stamp">AD MMXXVI<small>EX UNITATE VIRES</small></div>
+  </div>
+
+</div>
+
+<script>
+const ledger = [
+  {id:"JW001", yr:2014, payer:"John Wick", recip:"Charlie · Cleaner", desc:"Disposal of twelve bodies, basement", q:12, c:"V"},
+  {id:"JW002", yr:2014, payer:"John Wick", recip:"Charon · NY Continental", desc:"One night's lodging, Continental NY", q:1, c:"V"},
+  {id:"JW003", yr:2014, payer:"John Wick", recip:"Bartender · Continental NY", desc:"One drink at the Continental bar", q:1, c:"V"},
+  {id:"JW004", yr:2014, payer:"John Wick", recip:"House Doctor", desc:"Stitches to the flank, in-suite", q:1, c:"I"},
+  {id:"JW005", yr:2014, payer:"Winston", recip:"Charlie · Cleaner", desc:"Removal of Ms. Perkins", q:1, c:"I"},
+  {id:"JW006", yr:2017, payer:"John Wick", recip:"Lucia · Rome Continental", desc:"One night's lodging, Rome", q:1, c:"V"},
+  {id:"JW007", yr:2017, payer:"John Wick", recip:"The Sommelier", desc:"Tasting menu: two Glocks, AR-15, Benelli, knives", q:1, c:"V"},
+  {id:"JW008", yr:2017, payer:"John Wick", recip:"Angelo · Tailor, Rome", desc:"Bespoke bulletproof suit, day & evening", q:1, c:"I"},
+  {id:"JW009", yr:2017, payer:"John Wick", recip:"The Cartographer", desc:"Three blueprints and a ring of keys", q:6, c:"V"},
+  {id:"JW010", yr:2017, payer:"John Wick", recip:"Bowery King's agent", desc:"A handgun and passage through the tunnels", q:1, c:"I"},
+  {id:"JW011", yr:2017, payer:"Santino D'Antonio", recip:"Charlie · Cleaner", desc:"Bulk removal (apocryphal; deleted)", q:null, c:"R"},
+  {id:"JW012", yr:2019, payer:"John Wick", recip:"House Doctor, NY", desc:"Gunshot to the gut, procedure cut short", q:1, c:"I"},
+  {id:"JW013", yr:2019, payer:"John Wick", recip:"Bartender · Continental NY", desc:"Drinks & passage, the final hour", q:1, c:"I"},
+  {id:"JW014", yr:2019, payer:"John Wick", recip:"Moroccan Continental", desc:"Refuge in Casablanca, pre-Mint", q:1, c:"I"},
+  {id:"JW015", yr:2019, payer:"— non-coin —", recip:"Berrada · the Mint", desc:"One dog's ear for the Elder's location", q:0, c:"V"},
+  {id:"JW016", yr:2023, payer:"Various", recip:"Osaka Continental", desc:"Services under siege of the Marquis", q:1, c:"I"},
+  {id:"JW017", yr:2023, payer:"John Wick", recip:"Continental network", desc:"Passage & refuge, the Paris arc", q:null, c:"U"},
+  {id:"JW018", yr:2023, payer:"Various", recip:"Cormac-era NY staff", desc:"Bar, room, service, 1970s period", q:1, c:"V"},
+  {id:"JW019", yr:2023, payer:"Various", recip:"Mazie's Soup Kitchen", desc:"Parallel economy, outside the Table", q:null, c:"R"},
+  {id:"JW020", yr:2023, payer:"— heist —", recip:"Frankie Scott", desc:"The press itself, New Year's Eve", q:0, c:"V"},
+  {id:"JW021", yr:2025, payer:"Winston", recip:"Eve Macarro, as a child", desc:"A coin, gifted for future favour", q:1, c:"V"},
+  {id:"JW022", yr:2025, payer:"Eve Macarro", recip:"Charon · NY Continental", desc:"The same coin, redeemed at last", q:1, c:"V"},
+  {id:"JW023", yr:2025, payer:"Eve Macarro", recip:"Prague arms dealer", desc:"Arsenal for the Chancellor contract", q:null, c:"U"},
+  {id:"JW024", yr:null, payer:"— vault reference —", recip:"Viggo Tarasov", desc:"Personal safe, cases of coin", q:null, c:"X"},
+  {id:"JW025", yr:null, payer:"— vault reference —", recip:"John Wick", desc:"Basement stash, the first reveal", q:null, c:"X"},
+];
+
+const sheet = document.getElementById('manifest-sheet');
+const confLabel = {V:"V", I:"I", R:"R", U:"U", X:"X"};
+[...ledger].sort((a,b) => {
+  const cmp = (b.yr ?? 0) - (a.yr ?? 0);
+  return cmp !== 0 ? cmp : a.id.localeCompare(b.id);
+}).forEach(r => {
+  const div = document.createElement('div');
+  div.className = 'manifest-entry';
+  let coin;
+  if (r.q === null || r.q === undefined) {
+    coin = `<span class="coin-unk">unknown</span>`;
+  } else if (r.q === 0) {
+    coin = `<span class="coin-unk">non-coin</span>`;
+  } else {
+    const cls = r.q >= 5 ? 'big' : '';
+    coin = `<span class="coin-amt ${cls}">${r.q}</span><span class="coin-unit">${r.q === 1 ? 'coin' : 'coins'}</span>`;
+  }
+  div.innerHTML = `
+    <div class="year-stamp">${r.yr ?? '··'}<span class="id">${r.id}</span></div>
+    <div class="flow">${r.payer}<span class="arrow">→</span>${r.recip}</div>
+    <div class="desc">${r.desc}</div>
+    <div class="right-mark">${coin}</div>
+    <div class="wax-seal ${r.c.toLowerCase()}" title="${r.c}">${confLabel[r.c]}</div>
+  `;
+  sheet.appendChild(div);
+});
+
+// --- Mechanical counters ---
+function setDigits(el, str) {
+  el.innerHTML = '';
+  [...str].forEach(ch => {
+    const d = document.createElement('div');
+    d.className = 'digit';
+    d.textContent = ch;
+    el.appendChild(d);
+  });
+}
+const knownCoins = ledger.filter(r => r.q !== null && r.q !== undefined && r.q > 0);
+const totalCoins = knownCoins.reduce((s, r) => s + r.q, 0);
+const maxTx = Math.max(...knownCoins.map(r => r.q));
+const mean = (totalCoins / knownCoins.length).toFixed(2);
+setDigits(document.getElementById('c-total'), String(totalCoins).padStart(4, '0'));
+setDigits(document.getElementById('c-tx'), String(ledger.length).padStart(4, '0'));
+setDigits(document.getElementById('c-max'), String(maxTx).padStart(4, '0'));
+setDigits(document.getElementById('c-mean'), mean);
+setDigits(document.getElementById('c-1'), '$15,192');
+setDigits(document.getElementById('c-2'), '$57,960');
+
+// --- Strip chart: horizontal paper-tape style ---
+const chart = document.getElementById('strip-chart');
+const W = chart.clientWidth || 700, H = 280;
+const padL = 46, padR = 24, padT = 18, padB = 26;
+const iW = W - padL - padR, iH = H - padT - padB;
+
+const anchors = {2014:1266, 2017:1257, 2019:1393, 2023:1940, 2025:2850, 2026:4830};
+function interp(y){
+  if (anchors[y]) return anchors[y];
+  const ks = Object.keys(anchors).map(Number).sort((a,b)=>a-b);
+  let lo = ks[0], hi = ks[ks.length-1];
+  for (let i = 0; i < ks.length-1; i++) if (y >= ks[i] && y <= ks[i+1]) { lo=ks[i]; hi=ks[i+1]; break; }
+  const t = (y-lo)/(hi-lo);
+  return anchors[lo] + t*(anchors[hi]-anchors[lo]);
+}
+const pts = [];
+for (let y = 2014; y <= 2026.2; y += 0.25) pts.push({y, v: interp(y)});
+
+const minV = 1000, maxV = 5200;
+const xOf = y => padL + ((y - 2014) / (2026.2 - 2014)) * iW;
+const yOf = v => padT + iH - ((v - minV) / (maxV - minV)) * iH;
+
+// Make the line a little "shaky" to feel hand-drawn / ink-pen
+let line = `M ${xOf(pts[0].y)} ${yOf(pts[0].v)}`;
+pts.slice(1).forEach(p => {
+  const jx = (Math.sin(p.y*37) + Math.cos(p.y*13)) * 0.4;
+  const jy = (Math.sin(p.y*23) * 0.9);
+  line += ` L ${xOf(p.y)+jx} ${yOf(p.v)+jy}`;
+});
+
+// Coin issuance red-ink vertical ticks
+const vol = {};
+ledger.forEach(r => { if (r.yr && r.q) vol[r.yr] = (vol[r.yr]||0) + r.q; });
+const maxVol = Math.max(...Object.values(vol), 1);
+let ticks = '';
+Object.entries(vol).forEach(([y, q]) => {
+  const yr = +y;
+  const x = xOf(yr);
+  const barH = (q / maxVol) * (iH * 0.35);
+  const y2 = padT + iH;
+  ticks += `<line x1="${x}" y1="${y2 - barH}" x2="${x}" y2="${y2}" stroke="#8a2018" stroke-width="2.2" stroke-linecap="round"/>`;
+  ticks += `<text x="${x}" y="${y2 - barH - 5}" fill="#8a2018" font-size="9" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700">${q}</text>`;
+});
+
+// Event stamps (wax-seal annotations)
+const events = [
+  {y:2017, label:"JW009 · stack event", side:"above"},
+  {y:2023, label:"press theft", side:"below"},
+  {y:2025, label:"IOU redeemed", side:"above"},
+];
+let evts = '';
+events.forEach(e => {
+  const x = xOf(e.y);
+  const y1 = padT + 6;
+  const y2 = padT + iH - 6;
+  evts += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#8a2018" stroke-width="0.8" stroke-dasharray="3,3" opacity="0.55"/>`;
+  const ty = e.side === 'above' ? padT + 12 : padT + iH - 6;
+  const anchor = x > W - 100 ? 'end' : 'start';
+  const tx = anchor === 'end' ? x - 6 : x + 6;
+  evts += `<text x="${tx}" y="${ty}" fill="#8a2018" font-size="10" font-family="Playfair Display" font-style="italic" font-weight="700" text-anchor="${anchor}">${e.label}</text>`;
+});
+
+// Axis labels on the paper
+let xLbl = '';
+[2014, 2017, 2019, 2023, 2025, 2026].forEach(y => {
+  xLbl += `<text x="${xOf(y)}" y="${padT+iH+16}" fill="#3a2816" font-size="10" text-anchor="middle" font-family="Special Elite">${y}</text>`;
+});
+let yLbl = '';
+[1500, 2500, 3500, 4500].forEach(v => {
+  yLbl += `<text x="${padL-6}" y="${yOf(v)+3}" fill="#3a2816" font-size="9" text-anchor="end" font-family="Special Elite">$${v.toLocaleString()}</text>`;
+});
+
+chart.innerHTML = `
+  <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+    ${yLbl}
+    ${xLbl}
+    ${ticks}
+    <path d="${line}" fill="none" stroke="#1a0d05" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+    ${evts}
+    <text x="${padL+iW-4}" y="${yOf(4830)-8}" fill="#1a0d05" font-size="13" text-anchor="end" font-family="Playfair Display" font-style="italic" font-weight="800">$4,830</text>
+    <!-- pen nib indicator at the current price -->
+    <g transform="translate(${xOf(2026)}, ${yOf(4830)})">
+      <polygon points="0,0 8,-4 8,4" fill="#1a0d05"/>
+      <circle cx="0" cy="0" r="2" fill="#8a2018"/>
+    </g>
+  </svg>
+`;
+</script>
+</body>
+</html>

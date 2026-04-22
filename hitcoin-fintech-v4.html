@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fictional Currencies — High Table Coin Exchange</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ───────────────────────────────────────────────────────────────── */
+:root {
+  --bg:          #0a0d14;
+  --bg-2:        #0f131c;
+  --surface:     #151a24;
+  --surface-2:   #1a2030;
+  --surface-hi:  #222a3d;
+  --border:      #232a3b;
+  --border-hi:   #2e374d;
+  --text:        #e6e9f2;
+  --text-dim:    #8892aa;
+  --text-faint:  #505a72;
+  --accent:      #d4af37;
+  --accent-hi:   #f0cc5a;
+  --accent-glow: rgba(212, 175, 55, 0.25);
+  --green:       #3ed598;
+  --green-bg:    rgba(62, 213, 152, 0.1);
+  --red:         #ff4d6b;
+  --red-bg:      rgba(255, 77, 107, 0.1);
+  --blue:        #5b8def;
+  --blue-bg:     rgba(91, 141, 239, 0.12);
+  --purple:      #a265ff;
+}
+
+/* ── RESET ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Geist', -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 800px 500px at 15% -10%, rgba(212, 175, 55, 0.06), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 100% 100%, rgba(91, 141, 239, 0.04), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mono {
+  font-family: 'Geist Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── NAV ──────────────────────────────────────────────────────────────────── */
+nav.top {
+  background: rgba(10, 13, 20, 0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent-hi) 0%, var(--accent) 60%, #8a7014 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.brand-mark svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.brand .tag {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+  margin-left: 4px;
+}
+
+nav.top .links {
+  display: flex;
+  gap: 4px;
+}
+
+nav.top .links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+nav.top .links a:hover,
+nav.top .links a.on {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.searchbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-faint);
+  min-width: 240px;
+  cursor: text;
+  transition: border-color 0.15s;
+}
+
+.searchbar:hover { border-color: var(--border-hi); }
+
+.searchbar .kbd {
+  margin-left: auto;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: var(--text-dim);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #1a1408;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--accent-glow);
+  font-family: inherit;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hi);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.btn-ghost:hover { border-color: var(--border-hi); }
+
+/* ── PAGE LAYOUT ──────────────────────────────────────────────────────────── */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 28px 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-bottom: 20px;
+}
+
+.breadcrumb span {
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.breadcrumb span:hover { color: var(--text-dim); }
+.breadcrumb .sep { opacity: 0.4; }
+.breadcrumb .cur { color: var(--text-dim); }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+
+.main-col { min-width: 0; }
+
+/* ── PRICE HERO ───────────────────────────────────────────────────────────── */
+.price-hero { margin-bottom: 24px; }
+
+.hero-coin-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.coin-mark {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #ffe49a, var(--accent-hi) 35%, var(--accent) 60%, #6b5319 100%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 4px 16px var(--accent-glow),
+    inset -2px -3px 8px rgba(0, 0, 0, 0.25),
+    inset 1px 2px 4px rgba(255, 235, 160, 0.35);
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coin-mark::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(58, 44, 14, 0.45);
+}
+
+.coin-mark svg {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-name {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+}
+
+.hero-sym {
+  font-family: 'Geist Mono', monospace;
+  font-size: 14px;
+  color: var(--text-faint);
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.hero-badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--accent-hi);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.price-big {
+  font-family: 'Geist Mono', monospace;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.price-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--red);
+  margin-top: 6px;
+}
+
+.price-change.up { color: var(--green); }
+.price-change .arr { font-size: 14px; }
+
+.price-sub {
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+/* ── CARDS ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card-head h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.card-head .hsub {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ── CHART ────────────────────────────────────────────────────────────────── */
+.time-tabs {
+  display: flex;
+  gap: 2px;
+  background: var(--bg-2);
+  padding: 3px;
+  border-radius: 7px;
+}
+
+.time-tabs button {
+  background: transparent;
+  color: var(--text-dim);
+  border: none;
+  padding: 5px 11px;
+  font-size: 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Geist Mono', monospace;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.time-tabs button:hover { color: var(--text); }
+
+.time-tabs button.on {
+  background: var(--surface-hi);
+  color: var(--text);
+}
+
+.chart-body {
+  padding: 18px 18px 8px;
+  min-height: 360px;
+  position: relative;
+}
+
+.chart-body svg {
+  width: 100%;
+  height: 340px;
+  display: block;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 10px 20px 16px;
+  font-size: 12px;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border);
+}
+
+.chart-legend .lg {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.chart-legend .sw {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.chart-legend .sw.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* ── MARKET STATS ─────────────────────────────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.stat-cell { background: var(--surface); padding: 14px 16px; }
+
+.stat-cell .sl {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.stat-cell .sv {
+  font-family: 'Geist Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.stat-cell .ss {
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ── HOW TO ACQUIRE ───────────────────────────────────────────────────────── */
+.acquire-steps { margin: 20px 0; }
+
+.acquire-steps h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-bottom: 4px;
+}
+
+.acquire-steps .sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 18px;
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 0 16px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.step-item + .step-item { border-top: none; }
+.step-item:first-child { border-radius: 12px 12px 0 0; }
+.step-item:last-child  { border-radius: 0 0 12px 12px; }
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 1px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-hi);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.step-connector {
+  position: absolute;
+  left: 36px;
+  top: 46px;
+  bottom: -1px;
+  width: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.step-item:last-child .step-connector { display: none; }
+
+.step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.55;
+}
+
+.step-desc em {
+  color: var(--accent-hi);
+  font-style: normal;
+}
+
+/* ── FAQ ──────────────────────────────────────────────────────────────────── */
+.faq-section { margin: 20px 0; }
+
+.faq-section h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin-bottom: 16px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.faq-q {
+  padding: 15px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.faq-q:hover { background: var(--surface-2); }
+
+.faq-q .icon {
+  font-size: 16px;
+  color: var(--text-faint);
+  transition: transform 0.2s, color 0.2s;
+  flex-shrink: 0;
+}
+
+.faq-item.open .faq-q .icon {
+  transform: rotate(45deg);
+  color: var(--accent-hi);
+}
+
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+
+.faq-a-wrap { overflow: hidden; }
+
+.faq-a-inner {
+  padding: 0 18px 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.65;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.faq-a-inner strong { color: var(--accent-hi); font-weight: 600; }
+.faq-a-inner em     { color: var(--text); font-style: normal; }
+
+/* ── LEDGER / FILTER ──────────────────────────────────────────────────────── */
+.filter-bar {
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filt {
+  padding: 5px 11px;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.filt:hover {
+  color: var(--text);
+  border-color: var(--border-hi);
+}
+
+.filt.on {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.filt-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+  margin: 0 4px;
+}
+
+.ledger-scroll { max-height: 560px; overflow-y: auto; }
+
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.ledger thead th {
+  text-align: left;
+  padding: 10px 20px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-faint);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+table.ledger td {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+table.ledger tbody tr:hover { background: var(--surface-2); }
+table.ledger tbody tr:last-child td { border-bottom: none; }
+table.ledger tbody tr.hidden { display: none; }
+
+.tx-id {
+  font-family: 'Geist Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.tx-yr {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  color: var(--accent-hi);
+  font-weight: 500;
+}
+
+.flow-cell { display: flex; flex-direction: column; gap: 2px; }
+.flow-cell .top { font-size: 13px; color: var(--text); font-weight: 500; }
+.flow-cell .sub { font-size: 12px; color: var(--text-dim); }
+.flow-cell .sub .arr { color: var(--accent); margin: 0 4px; }
+
+.q-cell {
+  font-family: 'Geist Mono', monospace;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+}
+
+.q-cell.big { color: var(--accent-hi); }
+
+.q-cell .u {
+  display: block;
+  font-size: 10px;
+  color: var(--text-faint);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.val-cell { text-align: right; font-family: 'Geist Mono', monospace; }
+.val-cell .v-total { font-size: 14px; font-weight: 600; color: var(--text); }
+.val-cell .v-per { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+.val-cell .v-per strong { color: var(--accent-hi); }
+
+.heatbar {
+  margin-top: 3px;
+  height: 2px;
+  background: var(--bg-2);
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.heatbar > span {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: var(--c);
+  border-radius: 2px;
+}
+
+.conf {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-family: 'Geist Mono', monospace;
+}
+
+.conf.V { background: var(--green-bg); color: var(--green); }
+.conf.I  { background: rgba(212, 175, 55, 0.12); color: var(--accent-hi); }
+.conf.R  { background: var(--blue-bg); color: var(--blue); }
+.conf.U  { background: var(--red-bg); color: var(--red); }
+.conf.X  { background: var(--surface-2); color: var(--text-dim); }
+
+/* ── SIDEBAR ──────────────────────────────────────────────────────────────── */
+.sidebar {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── ACQUIRE WIDGET ───────────────────────────────────────────────────────── */
+.acquire-widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.aw-head { padding: 16px 18px 14px; }
+.aw-head h3 { font-size: 18px; font-weight: 600; margin-bottom: 3px; }
+.aw-head p  { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+.aw-big-btn {
+  margin: 0 18px;
+  padding: 12px;
+  background: var(--green);
+  color: #022c22;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  width: calc(100% - 36px);
+  box-shadow: 0 4px 16px rgba(62, 213, 152, 0.25);
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.aw-big-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.aw-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin: 14px 18px 0;
+  background: var(--bg-2);
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.aw-tab {
+  background: transparent;
+  color: var(--text-dim);
+  border: none;
+  padding: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 7px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.aw-tab.on {
+  background: var(--surface-hi);
+  color: var(--text);
+}
+
+.aw-form {
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aw-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.aw-row .lbl { color: var(--text-dim); }
+
+.aw-row .val {
+  color: var(--text);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.aw-row .val .chevron { font-size: 10px; color: var(--text-faint); }
+
+.aw-input-row {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: border-color 0.15s;
+}
+
+.aw-input-row:focus-within { border-color: var(--border-hi); }
+
+.aw-input-row input {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: 'Geist Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+  width: 100%;
+  outline: none;
+}
+
+.aw-input-row .unit {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: 'Geist Mono', monospace;
+  flex-shrink: 0;
+}
+
+.aw-est {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-dim);
+  padding: 0 2px;
+}
+
+.aw-est strong { color: var(--text); font-weight: 600; }
+.aw-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+.aw-cta {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  color: var(--text);
+  padding: 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+  transition: background 0.15s;
+}
+
+.aw-cta:hover { background: var(--surface-hi); }
+
+.aw-disclaimer {
+  font-size: 11px;
+  color: var(--text-faint);
+  text-align: center;
+  padding: 0 18px 14px;
+  line-height: 1.5;
+}
+
+/* ── VALUE METER (sidebar widget) ────────────────────────────────────────── */
+.value-meter { margin-top: 10px; }
+.value-meter-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.value-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--accent-hi));
+  border-radius: 2px;
+  width: 18%;
+}
+.value-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-top: 4px;
+  font-family: 'Geist Mono', monospace;
+}
+
+/* ── FICTIONAL CURRENCIES ─────────────────────────────────────────────────── */
+.fc-widget {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.fc-head { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.fc-head h3 { font-size: 16px; font-weight: 600; }
+.fc-head p  { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+
+.fc-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.fc-row:last-child { border-bottom: none; }
+.fc-row:hover { background: var(--surface-2); }
+
+.fc-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Geist Mono', monospace;
+}
+
+.fc-info { flex: 1; min-width: 0; }
+
+.fc-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fc-universe { font-size: 11px; color: var(--text-faint); }
+
+.fc-change {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.fc-change.up { color: var(--green); }
+.fc-change.dn { color: var(--red); }
+
+/* ── FOOTER ───────────────────────────────────────────────────────────────── */
+footer.ft {
+  border-top: 1px solid var(--border);
+  padding: 20px 28px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ── TWEAKS PANEL ─────────────────────────────────────────────────────────── */
+#tweaks-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: #0f131c;
+  border: 1px solid #2e374d;
+  border-radius: 14px;
+  padding: 18px 20px;
+  width: 264px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  display: none;
+  font-size: 13px;
+  color: var(--text);
+}
+
+#tweaks-panel h4 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#tweaks-panel h4::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tw-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.tw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tw-option {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background 0.15s;
+  background: var(--surface);
+}
+
+.tw-option:hover {
+  border-color: var(--border-hi);
+  background: var(--surface-2);
+}
+
+.tw-option.active {
+  border-color: var(--accent);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.tw-option svg { display: block; margin: 0 auto 6px; }
+
+.tw-name {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.tw-option.active .tw-name { color: var(--accent); }
+
+/* ── RESPONSIVE ───────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  nav.top { flex-wrap: wrap; gap: 12px; }
+  .searchbar { min-width: 0; display: none; }
+  nav.top .links { display: none; }
+  .price-big { font-size: 32px; }
+  .hero-name { font-size: 24px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  footer.ft { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════════════════════ -->
+<nav class="top">
+  <a class="brand" href="#">
+    <span class="brand-mark" id="nav-logo">
+      <!-- logo injected by JS -->
+    </span>
+    <span>Fictional Currencies</span>
+  </a>
+
+  <div class="links">
+    <a>Markets</a>
+    <a>Exchange</a>
+    <a>Portfolio</a>
+    <a class="on">Ledger</a>
+    <a>Lore</a>
+    <a>About</a>
+  </div>
+
+  <div class="nav-right">
+    <div class="searchbar">
+      <span>⌕</span>
+      <span>Search transactions, holders…</span>
+      <span class="kbd">⌘K</span>
+    </div>
+    <button class="btn-ghost">Login</button>
+    <button class="btn-primary">Sign Up</button>
+  </div>
+</nav>
+
+<!-- ══ MAIN CONTENT ══════════════════════════════════════════════════════════ -->
+<div class="wrap">
+
+  <div class="breadcrumb">
+    <span>Markets</span>
+    <span class="sep">›</span>
+    <span>Ledger</span>
+    <span class="sep">›</span>
+    <span>High Table</span>
+    <span class="sep">›</span>
+    <span class="cur">HITCoin (HITAB)</span>
+  </div>
+
+  <div class="page-grid">
+
+    <!-- ── MAIN COLUMN ───────────────────────────────────────────────────── -->
+    <div class="main-col">
+
+      <!-- Price Hero -->
+      <div class="price-hero">
+        <div class="hero-coin-row">
+          <div class="coin-mark" id="coin-logo">
+            <!-- large logo injected by JS -->
+          </div>
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+              <span class="hero-name">High Table Gold Coin</span>
+              <span class="hero-sym">HITAB</span>
+              <span class="hero-badge">Sanctioned</span>
+            </div>
+          </div>
+        </div>
+        <div class="price-big mono">$2,617</div>
+        <div class="price-change">
+          <span class="arr">↓</span>
+          <span>$14,482 (99.98%)</span>
+          <span style="font-size:12px;font-weight:400;color:var(--text-faint);margin-left:4px;">vs. Sommelier arsenal</span>
+        </div>
+        <div class="price-sub">Avg. implied value across 16 priced transactions · Range: $18 → $14,500 per coin</div>
+      </div>
+
+      <!-- Chart -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Implied Buying Power Over Time</h2>
+            <div class="hsub">Per-coin value, year-by-year, derived from on-screen services</div>
+          </div>
+          <div class="time-tabs" id="chart-tabs">
+            <button data-era="JW1">JW1</button>
+            <button data-era="JW2">JW2</button>
+            <button data-era="JW3">JW3</button>
+            <button data-era="Ball.">Ball.</button>
+            <button data-era="all" class="on">All</button>
+          </div>
+        </div>
+        <div class="chart-body" id="chart"></div>
+        <div class="chart-legend">
+          <div class="lg"><span class="sw" style="background:var(--accent-hi);opacity:0.6;height:1px;border-top:2px dashed var(--accent-hi);border-radius:0;background:transparent;width:16px;"></span>Avg per-year (dashed)</div>
+          <div class="lg"><span class="sw dot" style="background:var(--blue)"></span>Low tx (≤$500)</div>
+          <div class="lg"><span class="sw dot" style="background:var(--accent-hi)"></span>Mid tx ($500–$5k)</div>
+          <div class="lg"><span class="sw dot" style="background:var(--red)"></span>High tx (>$5k)</div>
+          <div class="lg"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--text-faint)">N×</span><span style="margin-left:5px">spread ratio per year</span></div>
+        </div>
+      </div>
+
+      <!-- Market Stats -->
+      <div class="stats-row">
+        <div class="stat-cell">
+          <div class="sl">Cheapest Use</div>
+          <div class="sv">$18</div>
+          <div class="ss">Bar drink · Continental, 2014</div>
+        </div>
+        <div class="stat-cell">
+          <div class="sl">Priciest Use</div>
+          <div class="sv">$14,500</div>
+          <div class="ss">Sommelier arsenal · 2017</div>
+        </div>
+        <div class="stat-cell">
+          <div class="sl">Largest Tx</div>
+          <div class="sv">$45,000</div>
+          <div class="ss">12-body disposal · 12 coins</div>
+        </div>
+        <div class="stat-cell">
+          <div class="sl">Value Asymmetry</div>
+          <div class="sv">805×</div>
+          <div class="ss">arsenal vs. bar drink, same coin</div>
+        </div>
+      </div>
+
+      <!-- How to Acquire -->
+      <div class="acquire-steps">
+        <h3>How to Acquire a Coin</h3>
+        <div class="sub">The High Table does not publish exchange rates. Coins are not purchased — they are earned.</div>
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">01</div>
+            <div class="step-connector"></div>
+            <div>
+              <div class="step-title">Obtain Continental Membership</div>
+              <div class="step-desc">Present credentials at any Continental property. Existing members may vouch for you. Background checks take <em>approximately one film</em>.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">02</div>
+            <div class="step-connector"></div>
+            <div>
+              <div class="step-title">Agree to a Service</div>
+              <div class="step-desc">Negotiate with a High Table representative. Services range from <em>a hotel stay</em> to <em>more specialized obligations</em>. No service menu exists. Ask Charon.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">03</div>
+            <div class="step-connector"></div>
+            <div>
+              <div class="step-title">Render the Obligation</div>
+              <div class="step-desc">Complete the agreed service. No pre-payment. No partial redemption. <em>The Table does not negotiate on delivery.</em></div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">04</div>
+            <div class="step-connector"></div>
+            <div>
+              <div class="step-title">Receive Your Coin</div>
+              <div class="step-desc">Winston — or an authorized Continental manager — will press and hand-deliver your coin. Do not ask how many are in circulation.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">05</div>
+            <div>
+              <div class="step-title">Never Ask What It's Worth</div>
+              <div class="step-desc">Pricing a coin is considered <em>extremely rude</em>. The peg is 1 coin = 1 favor. The favor defines the value. You are currently on a website that prices coins. The Table does not sanction this.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq-section">
+        <h3>Frequently Asked Questions</h3>
+
+        <div class="faq-item open">
+          <div class="faq-q">Why is the per-coin value so volatile? <span class="icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">Because the coin is not a currency — it is a <strong>favor token</strong>. The value of the favor is set entirely by market conditions at time of redemption. A drink at the Continental bar implies <strong>$18/coin</strong>. A bespoke arsenal from the Sommelier implies <strong>$14,500/coin</strong>. The coin itself has no intrinsic exchange rate — only the rendered service does.</div></div></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Is the coin backed by anything? <span class="icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">The coin is <em>one troy ounce of solid gold</em>, physically. Its spot commodity value is approximately <strong>$2,000–$3,200</strong> depending on year. However, its <em>functional</em> value — the favor it purchases — is entirely uncorrelated to the gold content. The gold is essentially decorative.</div></div></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Can I redeem a coin for cash? <span class="icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner"><strong>No.</strong> Coins are redeemed for services only. Attempting to monetize a coin on an open exchange is technically possible (it is gold), but violates Continental protocol and will be noted in your permanent file. John Wick has never sold a coin.</div></div></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">How many coins are in circulation? <span class="icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">Unknown. Supply is controlled entirely by the High Table and Continental management. <em>This exchange has observed at least 28 coins change hands on screen</em>, but total supply is unaudited. The Table does not publish mint records. We asked. They declined.</div></div></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">What happens if I refuse a coin? <span class="icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">Refusing a coin from a peer is considered an insult. Refusing a coin from the High Table is considered a <strong>declaration of war</strong>. There are no recorded instances of a second refusal.</div></div></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Why does this exchange exist if pricing coins is rude? <span class="icon">+</span></div>
+          <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">We are aware of the irony. This is an academic exercise in <em>observational economics</em>. All valuations are derived from real-world service pricing — cleanup crews, tailors, arms dealers, hotel stays — not from any disclosed High Table rate card. <strong>The Table does not sanction this exchange.</strong></div></div></div>
+        </div>
+      </div>
+
+      <!-- Ledger -->
+      <div class="card" style="margin-top:8px;">
+        <div class="card-head">
+          <div>
+            <h2>Transaction Ledger</h2>
+            <div class="hsub">Canon v1 · real-world implied values (yr$, not adjusted)</div>
+          </div>
+          <button class="btn-ghost" id="export-btn">Export CSV</button>
+        </div>
+
+        <div class="filter-bar" id="filter-bar">
+          <!-- Confidence filters -->
+          <button class="filt on" data-filter-group="conf" data-filter="all">All</button>
+          <button class="filt" data-filter-group="conf" data-filter="V">Verified</button>
+          <button class="filt" data-filter-group="conf" data-filter="I">Implied</button>
+          <button class="filt" data-filter-group="conf" data-filter="U">Uncertain</button>
+          <div class="filt-sep"></div>
+          <!-- Film filters -->
+          <button class="filt on" data-filter-group="film" data-filter="all">All films</button>
+          <button class="filt" data-filter-group="film" data-filter="2014">JW1</button>
+          <button class="filt" data-filter-group="film" data-filter="2017">JW2</button>
+          <button class="filt" data-filter-group="film" data-filter="2019">JW3</button>
+          <button class="filt" data-filter-group="film" data-filter="2023">JW4</button>
+          <button class="filt" data-filter-group="film" data-filter="2025">Ballerina</button>
+          <button class="filt" data-filter-group="film" data-filter="2018">Continental</button>
+        </div>
+
+        <div class="ledger-scroll">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th style="width:70px">ID</th>
+                <th style="width:56px">Year</th>
+                <th>Transaction</th>
+                <th style="text-align:right;width:72px">Coins</th>
+                <th style="text-align:right;width:150px">Implied Value</th>
+                <th style="width:100px">Confidence</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /main-col -->
+
+    <!-- ── SIDEBAR ──────────────────────────────────────────────────────── -->
+    <div class="sidebar">
+
+      <!-- Buy / Sell / Hold Widget -->
+      <div class="acquire-widget">
+        <div class="aw-head">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+            <h3>High Table Coin</h3>
+            <span style="background:rgba(62,213,152,0.15);color:var(--green);border:1px solid rgba(62,213,152,0.3);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;letter-spacing:0.5px;font-family:'Geist Mono',monospace;">⬆ STRONG BUY</span>
+          </div>
+          <div style="font-size:12px;color:var(--text-dim);line-height:1.55;">
+            Avg implied value <strong style="color:var(--accent-hi)">$2,617</strong> — a <strong style="color:var(--green)">82% discount</strong> to Sommelier ceiling of $14,500. Favor arbitrage opportunity. The Table is mispricing this asset.
+          </div>
+          <div class="value-meter" style="margin-top:10px;">
+            <div class="value-meter-track">
+              <div class="value-meter-fill"></div>
+            </div>
+            <div class="value-meter-labels">
+              <span>$18 floor</span>
+              <span style="color:var(--accent-hi)">$2,617 avg ↑</span>
+              <span>$14,500 ceiling</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="aw-big-btn" id="aw-main-btn">Buy HITCoin (HITAB)</button>
+
+        <div class="aw-tabs" style="margin-top:14px;">
+          <button class="aw-tab on" id="tab-buy" onclick="setTab('buy')">Buy</button>
+          <button class="aw-tab" id="tab-sell" onclick="setTab('sell')">Sell</button>
+          <button class="aw-tab" id="tab-hold" onclick="setTab('hold')">Hold</button>
+        </div>
+
+        <div class="aw-form" id="form-buy">
+          <div class="aw-row">
+            <span class="lbl">Order type</span>
+            <span class="val">Favor tender <span class="chevron">▾</span></span>
+          </div>
+          <div class="aw-row">
+            <span class="lbl">Location</span>
+            <span class="val">NY Continental <span class="chevron">▾</span></span>
+          </div>
+          <div class="aw-input-row">
+            <input type="text" placeholder="Describe your service offer…"/>
+          </div>
+          <div class="aw-est">
+            <span>Est. coins</span>
+            <strong>1 HITAB</strong>
+          </div>
+          <div class="aw-est">
+            <span>Implied buy-in</span>
+            <strong style="color:var(--green)">~$2,617 avg</strong>
+          </div>
+          <div class="aw-divider"></div>
+          <button class="aw-cta" style="border-color:var(--green);color:var(--green);">Submit Offer to The Table</button>
+        </div>
+
+        <div class="aw-form" id="form-sell" style="display:none;">
+          <div class="aw-row">
+            <span class="lbl">Redeem for</span>
+            <span class="val">Service / Favor <span class="chevron">▾</span></span>
+          </div>
+          <div class="aw-row">
+            <span class="lbl">Target value</span>
+            <span class="val" style="color:var(--red)">$14,500 ceiling</span>
+          </div>
+          <div class="aw-input-row">
+            <input type="text" placeholder="What favor do you require?"/>
+          </div>
+          <div class="aw-est">
+            <span>Coins to redeem</span>
+            <strong>1 HITAB</strong>
+          </div>
+          <div class="aw-est">
+            <span>Warning</span>
+            <strong style="color:var(--red)">Do not ask price</strong>
+          </div>
+          <div class="aw-divider"></div>
+          <button class="aw-cta" style="border-color:var(--red);color:var(--red);">Request Redemption</button>
+        </div>
+
+        <div class="aw-form" id="form-hold" style="display:none;">
+          <div style="background:var(--bg-2);border-radius:10px;padding:14px;font-size:13px;color:var(--text-dim);line-height:1.6;">
+            <div style="font-weight:600;color:var(--accent-hi);margin-bottom:6px;">Analyst Note · Hold thesis</div>
+            Holding a coin means holding a <em style="color:var(--text)">call option on an uncapped favor</em>. Historical ceiling is $14,500 but favors are unbounded. The Bowery King once received 7 bullets as a coin-equivalent. Intrinsic value is theoretical.<br/><br/>
+            <div style="color:var(--text-faint);font-size:11px;">Hold rating: speculative. Not financial advice. Not any advice.</div>
+          </div>
+        </div>
+
+        <div class="aw-disclaimer">The Table does not guarantee equivalence. All transactions are final.</div>
+      </div>
+
+      <!-- Fictional Currencies -->
+      <div class="fc-widget">
+        <div class="fc-head">
+          <h3>Other Fictional Currencies</h3>
+          <p>Implied values across cinematic &amp; literary universes</p>
+        </div>
+        <div id="fc-list"></div>
+      </div>
+
+    </div><!-- /sidebar -->
+  </div><!-- /page-grid -->
+
+  <footer class="ft">
+    <div>
+      <div>Fictional Currencies · High Table Coin Exchange · v4.0</div>
+      <div style="margin-top:4px;color:var(--text-faint);">Valuations are observational estimates in year-of-release dollars. Not financial advice. Not any advice. The Table does not sanction this exchange.</div>
+    </div>
+    <div style="text-align:right;">
+      <div>Canon ledger v1</div>
+      <div style="margin-top:4px;">1 coin = 1 favor. Always.</div>
+    </div>
+  </footer>
+
+</div><!-- /wrap -->
+
+<!-- ══ TWEAKS PANEL ══════════════════════════════════════════════════════════ -->
+<div id="tweaks-panel">
+  <h4>Tweaks</h4>
+  <div class="tw-label">Logo Mark</div>
+  <div class="tw-grid" id="logo-grid"></div>
+</div>
+
+<!-- ══ SCRIPTS ══════════════════════════════════════════════════════════════ -->
+<script>
+// ── LOGO VARIANTS ──────────────────────────────────────────────────────────
+const LOGOS = {
+  table: {
+    label: "The Round Table",
+    small: `<svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="8.5" stroke="#3a2e14" stroke-width="1.2"/>
+      <circle cx="10" cy="10" r="4.5" stroke="#3a2e14" stroke-width="0.9" opacity="0.6"/>
+      ${Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;return `<circle cx="${(10+7*Math.cos(a)).toFixed(2)}" cy="${(10+7*Math.sin(a)).toFixed(2)}" r="1.1" fill="#3a2e14"/>`;}).join('')}
+      <text x="10" y="12.5" text-anchor="middle" font-size="4.5" font-weight="700" fill="#3a2e14" font-family="Geist Mono,monospace" letter-spacing="0.5">HT</text>
+    </svg>`,
+    large: `<svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="18" stroke="#5a3e0a" stroke-width="1.8"/>
+      <circle cx="21" cy="21" r="10" stroke="#5a3e0a" stroke-width="1.2" opacity="0.7"/>
+      ${Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;return `<circle cx="${(21+14.5*Math.cos(a)).toFixed(2)}" cy="${(21+14.5*Math.sin(a)).toFixed(2)}" r="2.2" fill="#4a3208"/>`;}).join('')}
+      <text x="21" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3208" font-family="Geist Mono,monospace" letter-spacing="1">HT</text>
+    </svg>`,
+  },
+  dagger: {
+    label: "Coin & Dagger",
+    small: `<svg viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="8.5" stroke="#3a2e14" stroke-width="1.2"/>
+      <circle cx="10" cy="10" r="6.5" stroke="#3a2e14" stroke-width="0.7" opacity="0.4"/>
+      <path d="M10 2 L11.2 8 L10 9.5 L8.8 8 Z" fill="#3a2e14"/>
+      <rect x="7.2" y="9.2" width="5.6" height="1.1" rx="0.5" fill="#3a2e14"/>
+      <rect x="9.35" y="10.3" width="1.3" height="5" rx="0.6" fill="#3a2e14"/>
+      <circle cx="10" cy="16.2" r="1.3" fill="#3a2e14"/>
+    </svg>`,
+    large: `<svg viewBox="0 0 42 42" fill="none">
+      <circle cx="21" cy="21" r="18" stroke="#4a3208" stroke-width="1.8"/>
+      <circle cx="21" cy="21" r="14" stroke="#4a3208" stroke-width="1" opacity="0.5"/>
+      <path d="M21 4 L23.5 17 L21 20 L18.5 17 Z" fill="#4a3208"/>
+      <rect x="15.5" y="19.5" width="11" height="2.2" rx="1" fill="#4a3208"/>
+      <rect x="19.6" y="21.7" width="2.8" height="10" rx="1.2" fill="#4a3208"/>
+      <circle cx="21" cy="34.5" r="2.8" fill="#4a3208"/>
+    </svg>`,
+  },
+  crown: {
+    label: "Crowned Cipher",
+    small: `<svg viewBox="0 0 20 20" fill="none">
+      <polyline points="4,8.5 4,5 6.5,7 10,3.5 13.5,7 16,5 16,8.5" stroke="#3a2e14" stroke-width="1.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="4" y1="8.5" x2="16" y2="8.5" stroke="#3a2e14" stroke-width="1.1" stroke-linecap="round"/>
+      <line x1="7" y1="10" x2="7" y2="17.5" stroke="#3a2e14" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="13" y1="10" x2="13" y2="17.5" stroke="#3a2e14" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="7" y1="13.7" x2="13" y2="13.7" stroke="#3a2e14" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>`,
+    large: `<svg viewBox="0 0 42 42" fill="none">
+      <polyline points="8,17.5 8,10.5 13.5,14.5 21,7 28.5,14.5 34,10.5 34,17.5" stroke="#4a3208" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <line x1="8" y1="17.5" x2="34" y2="17.5" stroke="#4a3208" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="14" y1="20" x2="14" y2="36" stroke="#4a3208" stroke-width="3.4" stroke-linecap="round"/>
+      <line x1="28" y1="20" x2="28" y2="36" stroke="#4a3208" stroke-width="3.4" stroke-linecap="round"/>
+      <line x1="14" y1="28" x2="28" y2="28" stroke="#4a3208" stroke-width="3" stroke-linecap="round"/>
+    </svg>`,
+  },
+  seal: {
+    label: "Sigil Seal",
+    small: `<svg viewBox="0 0 20 20" fill="none">
+      <circle cx="10" cy="10" r="9" stroke="#3a2e14" stroke-width="1" stroke-dasharray="2 1.8"/>
+      <circle cx="10" cy="10" r="6.5" stroke="#3a2e14" stroke-width="0.7"/>
+      <line x1="10" y1="3.5" x2="10" y2="5.5" stroke="#3a2e14" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="10" y1="14.5" x2="10" y2="16.5" stroke="#3a2e14" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="3.5" y1="10" x2="5.5" y2="10" stroke="#3a2e14" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="14.5" y1="10" x2="16.5" y2="10" stroke="#3a2e14" stroke-width="1.2" stroke-linecap="round"/>
+      <polygon points="10,6.5 12.5,10 10,13.5 7.5,10" fill="none" stroke="#3a2e14" stroke-width="0.9"/>
+      <circle cx="10" cy="10" r="1.2" fill="#3a2e14"/>
+    </svg>`,
+    large: `<svg viewBox="0 0 42 42" fill="none">
+      <circle cx="21" cy="21" r="19" stroke="#4a3208" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+      <circle cx="21" cy="21" r="14.5" stroke="#4a3208" stroke-width="1.5"/>
+      <line x1="21" y1="6.5" x2="21" y2="10" stroke="#4a3208" stroke-width="2" stroke-linecap="round"/>
+      <line x1="21" y1="32" x2="21" y2="35.5" stroke="#4a3208" stroke-width="2" stroke-linecap="round"/>
+      <line x1="6.5" y1="21" x2="10" y2="21" stroke="#4a3208" stroke-width="2" stroke-linecap="round"/>
+      <line x1="32" y1="21" x2="35.5" y2="21" stroke="#4a3208" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="21,12 28,21 21,30 14,21" fill="none" stroke="#4a3208" stroke-width="1.6"/>
+      <text x="21" y="24.5" text-anchor="middle" font-size="7" font-weight="800" fill="#4a3208" font-family="Geist Mono,monospace" letter-spacing="0.5">HT</text>
+    </svg>`,
+  },
+};
+
+// Persisted tweak state (survives design-mode round-trips)
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{"logoVariant":"table"}/*EDITMODE-END*/;
+let currentTweaks = {...TWEAK_DEFAULTS};
+
+function applyLogo(variant) {
+  const logo = LOGOS[variant] || LOGOS.table;
+  const navLogo  = document.getElementById('nav-logo');
+  const coinLogo = document.getElementById('coin-logo');
+  if (navLogo)  navLogo.innerHTML  = logo.small;
+  if (coinLogo) coinLogo.innerHTML = logo.large;
+}
+
+applyLogo(currentTweaks.logoVariant);
+
+// Build tweaks panel options
+const logoGrid = document.getElementById('logo-grid');
+Object.entries(LOGOS).forEach(([k, l]) => {
+  const el = document.createElement('div');
+  el.className = 'tw-option' + (k === currentTweaks.logoVariant ? ' active' : '');
+  el.dataset.logo = k;
+  const svgStr = l.large.replace(/viewBox="0 0 42 42"/, 'viewBox="0 0 42 42" width="40" height="40"');
+  el.innerHTML = `${svgStr}<div class="tw-name">${l.label}</div>`;
+  logoGrid.appendChild(el);
+});
+
+logoGrid.addEventListener('click', e => {
+  const opt = e.target.closest('[data-logo]');
+  if (!opt) return;
+  const v = opt.dataset.logo;
+  currentTweaks.logoVariant = v;
+  applyLogo(v);
+  document.querySelectorAll('.tw-option').forEach(el => el.classList.toggle('active', el.dataset.logo === v));
+  // Notify design tool host if embedded
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { logoVariant: v } }, '*');
+});
+
+// Design-mode bridge
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode')   document.getElementById('tweaks-panel').style.display = 'block';
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').style.display = 'none';
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+</script>
+
+<script>
+// ── LEDGER DATA ─────────────────────────────────────────────────────────────
+const LEDGER = [
+  {id:"JW001",yr:2014,era:2014,payer:"John Wick",recip:"Charlie · Cleaner",desc:"Disposal of 12 dead bodies",q:12,val:45000,c:"V"},
+  {id:"JW002",yr:2014,era:2014,payer:"John Wick",recip:"Charon · NY Continental",desc:"One night's stay at the Continental",q:1,val:450,c:"V"},
+  {id:"JW003",yr:2014,era:2014,payer:"John Wick",recip:"Continental Bartender",desc:"One drink at the Continental bar",q:1,val:18,c:"V"},
+  {id:"JW004",yr:2014,era:2014,payer:"John Wick",recip:"Continental Doctor",desc:"Field stitches, in-suite",q:1,val:750,c:"I"},
+  {id:"JW005",yr:2014,era:2014,payer:"Winston",recip:"Charlie · Cleaner",desc:"Disposal of Ms. Perkins's body",q:1,val:3500,c:"I"},
+  {id:"JW006",yr:2017,era:2017,payer:"John Wick",recip:"Tailor · Rome",desc:"Bespoke tactical suit, Rome",q:1,val:4800,c:"I"},
+  {id:"JW007",yr:2017,era:2017,payer:"John Wick",recip:"The Sommelier",desc:"Full arsenal: pistols, rifle, explosive rounds",q:1,val:14500,c:"V"},
+  {id:"JW008",yr:2017,era:2017,payer:"John Wick",recip:"Charon · Rome Continental",desc:"One night's stay, Rome Continental",q:1,val:480,c:"I"},
+  {id:"JW009",yr:2017,era:2017,payer:"Santino D'Antonio",recip:"John Wick",desc:"Marker called: assassination of Gianna",q:null,val:null,c:"R"},
+  {id:"JW010",yr:2017,era:2017,payer:"John Wick",recip:"Aurelio · Tailor",desc:"Emergency suit repair + armour",q:1,val:2200,c:"I"},
+  {id:"JW011",yr:2019,era:2019,payer:"John Wick",recip:"Charon",desc:"Continental stay + stabling of horses",q:2,val:900,c:"I"},
+  {id:"JW012",yr:2019,era:2019,payer:"Winston",recip:"John Wick",desc:"One-hour head start; bought with coin",q:1,val:null,c:"U"},
+  {id:"JW013",yr:2019,era:2019,payer:"The Director",recip:"John Wick",desc:"Safe passage and medical aid, Belarus",q:1,val:1200,c:"I"},
+  {id:"JW014",yr:2019,era:2019,payer:"John Wick",recip:"The Bowery King",desc:"7 bullets delivered; debt acknowledged",q:7,val:null,c:"R"},
+  {id:"JW015",yr:2023,era:2023,payer:"John Wick",recip:"Koji · Osaka Continental",desc:"Emergency refuge, Osaka",q:1,val:520,c:"I"},
+  {id:"JW016",yr:2023,era:2023,payer:"John Wick",recip:"The Harbinger",desc:"Challenge issued; administrative coin",q:1,val:null,c:"R"},
+  {id:"JW017",yr:2023,era:2023,payer:"John Wick",recip:"Marquis de Gramont's camp",desc:"Loaned gear + transport, Paris",q:2,val:3200,c:"I"},
+  {id:"JW018",yr:2023,era:2023,payer:"John Wick",recip:"Chidi · Bodyguard",desc:"Hired blade, one assignment",q:1,val:6500,c:"I"},
+  {id:"JW019",yr:2023,era:2023,payer:"Shimazu Koji",recip:"John Wick",desc:"Sacrifice: life for passage",q:null,val:null,c:"X"},
+  {id:"JW020",yr:2023,era:2023,payer:"John Wick",recip:"Caine",desc:"Duel by proxy arrangement",q:1,val:null,c:"U"},
+  {id:"JW021",yr:2023,era:2023,payer:"The Bowery King",recip:"John Wick",desc:"Army of homeless operatives, Berlin",q:4,val:8000,c:"I"},
+  {id:"JW022",yr:2023,era:2023,payer:"John Wick",recip:"Nobody",desc:"IOU redeemed: child's life",q:1,val:12000,c:"I"},
+  {id:"CON001",yr:2018,era:2018,payer:"Miles · Manager",recip:"Charlie",desc:"Cleanup post-insurrection, Continental NY",q:5,val:17500,c:"V"},
+  {id:"CON002",yr:2018,era:2018,payer:"Winston",recip:"John Wick",desc:"Marker of safe passage, post-excommunicado",q:1,val:null,c:"R"},
+  {id:"BAL001",yr:2025,era:2025,payer:"Eve Macarro",recip:"Charon's estate",desc:"Continental access, Rome",q:2,val:960,c:"I"},
+  {id:"BAL002",yr:2025,era:2025,payer:"Eve Macarro",recip:"The Director",desc:"Assassination contract: Winston",q:1,val:11000,c:"I"},
+];
+
+const CONF_LABELS = {V:'Verified', I:'Implied', R:'Reference', U:'Uncertain', X:'N/A'};
+const maxPerCoin = Math.max(...LEDGER.filter(r => r.val && r.q).map(r => r.val / r.q));
+
+function valBand(v) {
+  return v <= 500 ? 'low' : v <= 5000 ? 'mid' : 'high';
+}
+const bandColor = { low: 'var(--blue)', mid: 'var(--accent-hi)', high: 'var(--red)' };
+
+function buildRow(r) {
+  const perCoin = (r.val && r.q) ? r.val / r.q : null;
+  const pct     = perCoin ? Math.min(perCoin / maxPerCoin * 100, 100).toFixed(1) : 0;
+  const clr     = perCoin ? bandColor[valBand(perCoin)] : 'var(--text-faint)';
+
+  const valCell = r.val
+    ? `<div class="val-cell">
+         <div class="v-total">$${r.val.toLocaleString()}</div>
+         ${perCoin ? `<div class="v-per"><strong>$${Math.round(perCoin).toLocaleString()}</strong>/coin</div>
+           <div class="heatbar"><span style="--c:${clr};width:${pct}%"></span></div>` : ''}
+       </div>`
+    : `<div class="val-cell" style="font-size:13px;font-style:italic;color:var(--text-faint)">Not priced</div>`;
+
+  const tr = document.createElement('tr');
+  tr.dataset.conf = r.c;
+  tr.dataset.era  = r.era;
+  tr.innerHTML = `
+    <td class="tx-id">${r.id}</td>
+    <td class="tx-yr">${r.yr}</td>
+    <td><div class="flow-cell">
+      <div class="top">${r.desc}</div>
+      <div class="sub">${r.payer}<span class="arr">→</span>${r.recip}</div>
+    </div></td>
+    <td><div class="q-cell ${r.q >= 5 ? 'big' : ''}">${r.q ?? '—'}<span class="u">${r.q ? 'coin' : 'n/a'}</span></div></td>
+    <td>${valCell}</td>
+    <td><span class="conf ${r.c}">${CONF_LABELS[r.c]}</span></td>
+  `;
+  return tr;
+}
+
+// Render all rows
+const tbody = document.getElementById('ledger-tbody');
+LEDGER.forEach(r => tbody.appendChild(buildRow(r)));
+
+// ── FILTER LOGIC ─────────────────────────────────────────────────────────────
+let activeConf = 'all';
+let activeFilm = 'all';
+
+function applyFilters() {
+  const rows = tbody.querySelectorAll('tr');
+  rows.forEach(tr => {
+    const matchConf = activeConf === 'all' || tr.dataset.conf === activeConf;
+    const matchFilm = activeFilm === 'all' || tr.dataset.era  === activeFilm;
+    tr.classList.toggle('hidden', !(matchConf && matchFilm));
+  });
+}
+
+document.getElementById('filter-bar').addEventListener('click', e => {
+  const btn = e.target.closest('.filt');
+  if (!btn) return;
+
+  const group  = btn.dataset.filterGroup;
+  const filter = btn.dataset.filter;
+
+  // Toggle active state within group
+  document.querySelectorAll(`.filt[data-filter-group="${group}"]`).forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+
+  if (group === 'conf') activeConf = filter;
+  if (group === 'film') activeFilm = filter;
+
+  applyFilters();
+});
+</script>
+
+<script>
+// ── CHART ENGINE ──────────────────────────────────────────────────────────────
+const ERA_YEARS = {
+  'JW1':   [2014],
+  'JW2':   [2017],
+  'JW3':   [2019],
+  'Ball.': [2025],
+  'all':    null,     // null = all years
+};
+
+const pricedTx = LEDGER.filter(r => r.val && r.q).map(r => ({...r, perCoin: r.val / r.q}));
+
+function buildChart(eraKey) {
+  const yearsFilter = ERA_YEARS[eraKey];
+  const txs = yearsFilter
+    ? pricedTx.filter(r => yearsFilter.includes(r.era))
+    : pricedTx;
+
+  if (txs.length === 0) {
+    document.getElementById('chart').innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:center;height:340px;color:var(--text-faint);font-size:13px;">No priced transactions for this era.</div>';
+    return;
+  }
+
+  // Group by year
+  const byYr = {};
+  txs.forEach(r => {
+    if (!byYr[r.yr]) byYr[r.yr] = { vals: [], txs: [] };
+    byYr[r.yr].vals.push(r.perCoin);
+    byYr[r.yr].txs.push(r);
+  });
+
+  const yrStats = Object.entries(byYr).map(([y, d]) => {
+    const sorted = [...d.vals].sort((a, b) => a - b);
+    return {
+      yr:     +y,
+      min:    sorted[0],
+      max:    sorted[sorted.length - 1],
+      avg:    d.vals.reduce((a, b) => a + b, 0) / d.vals.length,
+      median: sorted[Math.floor(sorted.length / 2)],
+      count:  d.vals.length,
+      txs:    d.txs,
+    };
+  }).sort((a, b) => a.yr - b.yr);
+
+  // Chart geometry
+  const W = 900, H = 340, padL = 56, padT = 28, padR = 28, padB = 64;
+  const iW = W - padL - padR, iH = H - padT - padB;
+
+  // Log scale: always show $10 → $20k range for consistency
+  const minLog = Math.log10(10), maxLog = Math.log10(20000);
+  const xRange  = yearsFilter ? [yearsFilter[0] - 0.5, yearsFilter[0] + 0.5] : [2013.5, 2026];
+  const xSpan   = xRange[1] - xRange[0];
+
+  const xOf = y => padL + ((y - xRange[0]) / xSpan) * iW;
+  const yOf = v => padT + iH - ((Math.log10(Math.max(v, 10)) - minLog) / (maxLog - minLog)) * iH;
+
+  // Grid lines
+  let grid = '';
+  [10, 100, 1000, 10000].forEach(v => {
+    grid += `<line x1="${padL}" y1="${yOf(v)}" x2="${padL+iW}" y2="${yOf(v)}" stroke="#232a3b" stroke-width="1" stroke-dasharray="3,4"/>`;
+    grid += `<text x="${padL-10}" y="${yOf(v)+4}" fill="#505a72" font-size="11" text-anchor="end" font-family="Geist Mono">$${v>=1000?(v/1000)+'k':v}</text>`;
+  });
+  [30, 300, 3000].forEach(v => {
+    grid += `<line x1="${padL}" y1="${yOf(v)}" x2="${padL+iW}" y2="${yOf(v)}" stroke="#1a2030" stroke-width="0.5" stroke-dasharray="1,5"/>`;
+  });
+
+  // Year labels
+  let yearLabels = '';
+  const labelYears = yearsFilter ?? [2014, 2017, 2019, 2023, 2025];
+  const filmNames  = {2014:'JW1', 2017:'JW2', 2019:'JW3', 2023:'JW4 / Cont.', 2025:'Ballerina'};
+  labelYears.forEach(y => {
+    yearLabels += `<text x="${xOf(y)}" y="${padT+iH+18}" fill="#505a72" font-size="11" text-anchor="middle" font-family="Geist Mono">${y}</text>`;
+    yearLabels += `<line x1="${xOf(y)}" y1="${padT+iH}" x2="${xOf(y)}" y2="${padT+iH+5}" stroke="#2e374d" stroke-width="1"/>`;
+    if (filmNames[y]) {
+      yearLabels += `<text x="${xOf(y)}" y="${padT+iH+36}" fill="#8892aa" font-size="10" text-anchor="middle" font-family="Geist" font-weight="500">${filmNames[y]}</text>`;
+    }
+  });
+
+  // Candlesticks
+  let candles = '';
+  yrStats.forEach(s => {
+    const cx   = xOf(s.yr);
+    const yMin = yOf(s.min), yMax = yOf(s.max), yAvg = yOf(s.avg), yMed = yOf(s.median);
+    const bw   = 22;
+    const spread = s.max / s.min;
+    const spreadColor = spread > 100 ? 'var(--red)' : spread > 10 ? 'var(--accent-hi)' : 'var(--blue)';
+
+    // Range wick
+    candles += `<line x1="${cx}" y1="${yMax}" x2="${cx}" y2="${yMin}" stroke="${spreadColor}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>`;
+    // Body box
+    const bodyTop = Math.min(yAvg, yMed), bodyBot = Math.max(yAvg, yMed);
+    const bodyH   = Math.max(bodyBot - bodyTop, 4);
+    candles += `<rect x="${cx - bw/2}" y="${bodyTop}" width="${bw}" height="${bodyH}" rx="3" fill="${spreadColor}" opacity="0.25" stroke="${spreadColor}" stroke-width="1"/>`;
+    // Avg tick
+    candles += `<line x1="${cx - bw/2 - 4}" y1="${yAvg}" x2="${cx + bw/2 + 4}" y2="${yAvg}" stroke="${spreadColor}" stroke-width="2.5" stroke-linecap="round"/>`;
+    // Caps
+    candles += `<line x1="${cx-8}" y1="${yMax}" x2="${cx+8}" y2="${yMax}" stroke="${spreadColor}" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>`;
+    candles += `<line x1="${cx-8}" y1="${yMin}" x2="${cx+8}" y2="${yMin}" stroke="${spreadColor}" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>`;
+    // Spread label
+    if (spread > 1.5) {
+      candles += `<text x="${cx}" y="${yMax - 8}" text-anchor="middle" fill="${spreadColor}" font-size="10" font-family="Geist Mono" font-weight="600">${spread >= 100 ? Math.round(spread)+'×' : spread.toFixed(0)+'×'}</text>`;
+    }
+  });
+
+  // Individual dots with jitter
+  const jitterCount = {};
+  txs.forEach(p => { jitterCount[p.yr] = (jitterCount[p.yr] || 0) + 1; });
+  const idxMap = {};
+  let dots = '';
+  txs.forEach(p => {
+    idxMap[p.yr] = idxMap[p.yr] || 0;
+    const tot = jitterCount[p.yr], idx = idxMap[p.yr];
+    const jx  = tot === 1 ? xOf(p.yr) : xOf(p.yr) + (idx - (tot - 1) / 2) * 14;
+    idxMap[p.yr]++;
+    const clr = p.perCoin > 5000 ? 'var(--red)' : p.perCoin > 500 ? 'var(--accent-hi)' : 'var(--blue)';
+    dots += `<circle cx="${jx}" cy="${yOf(p.perCoin)}" r="5" fill="${clr}" stroke="#0a0d14" stroke-width="1.5" opacity="0.9"><title>${p.id}: ${p.desc} — $${Math.round(p.perCoin).toLocaleString()}/coin</title></circle>`;
+  });
+
+  // Avg connecting line (only for multi-year view)
+  let avgLine = '', avgFill = '';
+  if (yrStats.length > 1) {
+    const pathD = `M ${xOf(yrStats[0].yr)} ${yOf(yrStats[0].avg)}` +
+      yrStats.slice(1).map(s => ` L ${xOf(s.yr)} ${yOf(s.avg)}`).join('');
+    avgLine = `<path d="${pathD}" fill="none" stroke="#f0cc5a" stroke-width="1.5" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>`;
+    avgFill = `<path d="${pathD} L ${xOf(yrStats[yrStats.length-1].yr)} ${padT+iH} L ${xOf(yrStats[0].yr)} ${padT+iH} Z" fill="url(#avg-grad)"/>`;
+  }
+
+  // Key callouts
+  const calloutDefs = [
+    {id:"JW003", text:"$18 · bar drink",  dy:18,  anchor:"middle", dx:0},
+    {id:"JW007", text:"$14.5K · arsenal", dy:-12, anchor:"end",    dx:-8},
+    {id:"JW022", text:"$12K · life saved",dy:-12, anchor:"start",  dx:8},
+  ];
+  let callouts = '';
+  calloutDefs.forEach(c => {
+    const p = txs.find(x => x.id === c.id);
+    if (!p) return;
+    const clr = p.perCoin > 5000 ? 'var(--red)' : p.perCoin > 500 ? 'var(--accent-hi)' : 'var(--blue)';
+    callouts += `<text x="${xOf(p.yr) + c.dx}" y="${yOf(p.perCoin) + c.dy}" fill="${clr}" font-size="10" font-family="Geist" font-weight="600" text-anchor="${c.anchor}">${c.text}</text>`;
+  });
+
+  document.getElementById('chart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="avg-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <text x="${padL}" y="${padT-10}" fill="#505a72" font-size="10" font-family="Geist Mono" letter-spacing="0.5">USD / coin (log scale) · bars = spread per year · tick = avg</text>
+      ${grid}${yearLabels}
+      ${avgFill}${avgLine}
+      ${candles}${dots}${callouts}
+    </svg>`;
+}
+
+// Chart tab switching
+document.getElementById('chart-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-era]');
+  if (!btn) return;
+  document.querySelectorAll('#chart-tabs button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  buildChart(btn.dataset.era);
+});
+
+buildChart('all');
+</script>
+
+<script>
+// ── FICTIONAL CURRENCIES ─────────────────────────────────────────────────────
+const FICTIONAL_COINS = [
+  { name:"Galactic Credit",       sym:"GAL", universe:"Star Wars",          change:+12.4, bg:"#f0cc5a", fg:"#1a1408" },
+  { name:"Gringotts Galleon",     sym:"GNG", universe:"Harry Potter",       change:-2.1,  bg:"#a265ff", fg:"#fff" },
+  { name:"Beskar Ingot",          sym:"BSK", universe:"The Mandalorian",    change:+5.7,  bg:"#94a3b8", fg:"#0f172a" },
+  { name:"Gold Dragon",           sym:"GLD", universe:"Game of Thrones",    change:-8.3,  bg:"#fb923c", fg:"#fff" },
+  { name:"Gold-Pressed Latinum",  sym:"GPL", universe:"Star Trek DS9",      change:+0.3,  bg:"#34d399", fg:"#022c22" },
+  { name:"Nuka-Cola Cap",         sym:"NCC", universe:"Fallout",            change:+22.1, bg:"#4ade80", fg:"#052e16" },
+  { name:"Septim",                sym:"SEP", universe:"The Elder Scrolls",  change:-1.2,  bg:"#60a5fa", fg:"#0c1a2e" },
+  { name:"Ankh-Morpork Dollar",   sym:"AMD", universe:"Discworld",          change:-34.5, bg:"#f472b6", fg:"#fff" },
+];
+
+const fcList = document.getElementById('fc-list');
+FICTIONAL_COINS.forEach(c => {
+  const up  = c.change >= 0;
+  const row = document.createElement('div');
+  row.className = 'fc-row';
+  row.innerHTML = `
+    <div class="fc-icon" style="background:${c.bg};color:${c.fg}">${c.sym.slice(0,2)}</div>
+    <div class="fc-info">
+      <div class="fc-name">${c.name}</div>
+      <div class="fc-universe">${c.universe}</div>
+    </div>
+    <div class="fc-change ${up?'up':'dn'}">${up?'+':''}${c.change.toFixed(2)}%</div>
+  `;
+  fcList.appendChild(row);
+});
+
+// ── FAQ ACCORDION ─────────────────────────────────────────────────────────────
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    q.closest('.faq-item').classList.toggle('open');
+  });
+});
+
+// ── BUY/SELL/HOLD TABS ────────────────────────────────────────────────────────
+function setTab(t) {
+  ['buy','sell','hold'].forEach(id => {
+    document.getElementById('tab-'+id).classList.toggle('on', id === t);
+    document.getElementById('form-'+id).style.display = id === t ? 'flex' : 'none';
+  });
+  const btn = document.getElementById('aw-main-btn');
+  if (t === 'buy') {
+    btn.textContent = 'Buy HITCoin (HITAB)';
+    btn.style.background  = 'var(--green)';
+    btn.style.boxShadow   = '0 4px 16px rgba(62,213,152,0.25)';
+    btn.style.color       = '#022c22';
+  } else if (t === 'sell') {
+    btn.textContent = 'Redeem HITCoin (HITAB)';
+    btn.style.background  = 'var(--red)';
+    btn.style.boxShadow   = '0 4px 16px rgba(255,77,107,0.25)';
+    btn.style.color       = '#fff';
+  } else {
+    btn.textContent = 'Hold Position';
+    btn.style.background  = 'var(--accent)';
+    btn.style.boxShadow   = '0 4px 16px var(--accent-glow)';
+    btn.style.color       = '#1a1408';
+  }
+}
+
+// ── CSV EXPORT ────────────────────────────────────────────────────────────────
+document.getElementById('export-btn').addEventListener('click', () => {
+  const header = ['ID','Year','Description','Payer','Recipient','Coins','Total Value ($)','Per-Coin Value ($)','Confidence'];
+  const rows = LEDGER.map(r => {
+    const perCoin = (r.val && r.q) ? Math.round(r.val / r.q) : '';
+    return [
+      r.id, r.yr,
+      `"${r.desc}"`,
+      `"${r.payer}"`,
+      `"${r.recip}"`,
+      r.q ?? '',
+      r.val ?? '',
+      perCoin,
+      {V:'Verified', I:'Implied', R:'Reference', U:'Uncertain', X:'N/A'}[r.c],
+    ].join(',');
+  });
+  const csv  = [header.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'hitcoin-ledger-v1.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+});
+</script>
+
+</body>
+</html>

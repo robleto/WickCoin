@@ -1,0 +1,89 @@
+---
+---
+
+<footer class="ft">
+  <div class="ft-left">
+    <div class="ft-brand">Fictional Currencies</div>
+    <div class="ft-sub">High Table Coin Exchange · Canon ledger v1</div>
+    <div class="ft-disc">
+      Valuations are observational estimates in year-of-release dollars.
+      Not financial advice. Not any advice.
+      The Table does not sanction this exchange.
+    </div>
+  </div>
+  <div class="ft-right">
+    <div class="ft-links">
+      <a href="/">Markets</a>
+      <a href="/ledger">Ledger</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="ft-tagline">1 coin = 1 favor. Always.</div>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    border-top: 1px solid var(--border);
+    padding: 28px 28px;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ft-brand {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .ft-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .ft-disc {
+    font-size: 11px;
+    color: var(--text-faint);
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  .ft-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .ft-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .ft-links a {
+    font-size: 12px;
+    color: var(--text-faint);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  .ft-links a:hover { color: var(--text-dim); }
+
+  .ft-tagline {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 640px) {
+    .ft { flex-direction: column; }
+    .ft-right { text-align: left; align-items: flex-start; }
+  }
+</style>

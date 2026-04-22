@@ -1,0 +1,704 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="HITAB Ledger"
+  description="The complete on-screen transaction ledger for the High Table Gold Coin, with real-world implied values."
+>
+  <main>
+    <div class="wrap">
+
+      <div class="breadcrumb">
+        <a href="/">Markets</a>
+        <span class="sep">›</span>
+        <span>Ledger</span>
+        <span class="sep">›</span>
+        <span>High Table</span>
+        <span class="sep">›</span>
+        <span class="cur">HITCoin (HITAB)</span>
+      </div>
+
+      <div class="page-grid">
+
+        <!-- ── MAIN COLUMN ──────────────────────────────────────────── -->
+        <div class="main-col">
+
+          <!-- Price Hero -->
+          <div class="price-hero">
+            <div class="hero-coin-row">
+              <div class="coin-mark" id="coin-logo"></div>
+              <div>
+                <div class="title-row">
+                  <span class="hero-name">High Table Gold Coin</span>
+                  <span class="hero-sym mono">HITAB</span>
+                  <span class="hero-badge">Sanctioned</span>
+                </div>
+              </div>
+            </div>
+            <div class="price-big mono">$2,617</div>
+            <div class="price-change">
+              <span class="arr">↓</span>
+              <span>$14,482 (99.98%)</span>
+              <span class="vs-note">vs. Sommelier arsenal</span>
+            </div>
+            <div class="price-sub">Avg. implied value across 16 priced transactions · Range: $18 → $14,500 per coin</div>
+          </div>
+
+          <!-- Chart -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Implied Buying Power Over Time</h2>
+                <div class="hsub">Per-coin value, year-by-year, derived from on-screen services</div>
+              </div>
+              <div class="time-tabs" id="chart-tabs">
+                <button data-era="JW1">JW1</button>
+                <button data-era="JW2">JW2</button>
+                <button data-era="JW3">JW3</button>
+                <button data-era="Ball.">Ball.</button>
+                <button data-era="all" class="on">All</button>
+              </div>
+            </div>
+            <div class="chart-body" id="chart"></div>
+            <div class="chart-legend">
+              <div class="lg"><span class="sw dashed"></span>Avg per-year</div>
+              <div class="lg"><span class="sw dot" style="background:var(--blue)"></span>Low tx (≤$500)</div>
+              <div class="lg"><span class="sw dot" style="background:var(--accent-hi)"></span>Mid tx ($500–$5k)</div>
+              <div class="lg"><span class="sw dot" style="background:var(--red)"></span>High tx (&gt;$5k)</div>
+              <div class="lg"><span class="spread-note mono">N×</span> spread ratio per year</div>
+            </div>
+          </div>
+
+          <!-- Market Stats -->
+          <div class="stats-row">
+            <div class="stat-cell">
+              <div class="sl">Cheapest Use</div>
+              <div class="sv mono">$18</div>
+              <div class="ss">Bar drink · Continental, 2014</div>
+            </div>
+            <div class="stat-cell">
+              <div class="sl">Priciest Use</div>
+              <div class="sv mono">$14,500</div>
+              <div class="ss">Sommelier arsenal · 2017</div>
+            </div>
+            <div class="stat-cell">
+              <div class="sl">Largest Tx</div>
+              <div class="sv mono">$45,000</div>
+              <div class="ss">12-body disposal · 12 coins</div>
+            </div>
+            <div class="stat-cell">
+              <div class="sl">Value Asymmetry</div>
+              <div class="sv mono">805×</div>
+              <div class="ss">arsenal vs. bar drink, same coin</div>
+            </div>
+          </div>
+
+          <!-- How to Acquire -->
+          <div class="acquire-steps">
+            <h3>How to Acquire a Coin</h3>
+            <div class="steps-sub">The High Table does not publish exchange rates. Coins are not purchased — they are earned.</div>
+            <div class="steps-list">
+              <div class="step-item">
+                <div class="step-num">01</div>
+                <div class="step-connector"></div>
+                <div>
+                  <div class="step-title">Obtain Continental Membership</div>
+                  <div class="step-desc">Present credentials at any Continental property. Existing members may vouch for you. Background checks take <em>approximately one film</em>.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">02</div>
+                <div class="step-connector"></div>
+                <div>
+                  <div class="step-title">Agree to a Service</div>
+                  <div class="step-desc">Negotiate with a High Table representative. Services range from <em>a hotel stay</em> to <em>more specialized obligations</em>. No service menu exists. Ask Charon.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">03</div>
+                <div class="step-connector"></div>
+                <div>
+                  <div class="step-title">Render the Obligation</div>
+                  <div class="step-desc">Complete the agreed service. No pre-payment. No partial redemption. <em>The Table does not negotiate on delivery.</em></div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">04</div>
+                <div class="step-connector"></div>
+                <div>
+                  <div class="step-title">Receive Your Coin</div>
+                  <div class="step-desc">Winston — or an authorized Continental manager — will press and hand-deliver your coin. Do not ask how many are in circulation.</div>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">05</div>
+                <div>
+                  <div class="step-title">Never Ask What It's Worth</div>
+                  <div class="step-desc">Pricing a coin is considered <em>extremely rude</em>. The peg is 1 coin = 1 favor. The favor defines the value. You are currently on a website that prices coins. The Table does not sanction this.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <div class="faq-section">
+            <h3>Frequently Asked Questions</h3>
+            <div class="faq-item open">
+              <div class="faq-q">Why is the per-coin value so volatile? <span class="icon">+</span></div>
+              <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">Because the coin is not a currency — it is a <strong>favor token</strong>. The value of the favor is set entirely by market conditions at time of redemption. A drink at the Continental bar implies <strong>$18/coin</strong>. A bespoke arsenal from the Sommelier implies <strong>$14,500/coin</strong>. The coin itself has no intrinsic exchange rate — only the rendered service does.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Is the coin backed by anything? <span class="icon">+</span></div>
+              <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">The coin is <em>one troy ounce of solid gold</em>, physically. Its spot commodity value is approximately <strong>$2,000–$4,830</strong> depending on year. However, its <em>functional</em> value — the favor it purchases — is entirely uncorrelated to the gold content. The gold is essentially decorative.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Can I redeem a coin for cash? <span class="icon">+</span></div>
+              <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner"><strong>No.</strong> Coins are redeemed for services only. Attempting to monetize a coin on an open exchange is technically possible (it is gold), but violates Continental protocol and will be noted in your permanent file. John Wick has never sold a coin.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">How many coins are in circulation? <span class="icon">+</span></div>
+              <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">Unknown. Supply is controlled entirely by the High Table and Continental management. <em>This exchange has observed at least 28 coins change hands on screen</em>, but total supply is unaudited. The Table does not publish mint records. We asked. They declined.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">What happens if I refuse a coin? <span class="icon">+</span></div>
+              <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">Refusing a coin from a peer is considered an insult. Refusing a coin from the High Table is considered a <strong>declaration of war</strong>. There are no recorded instances of a second refusal.</div></div></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">Why does this exchange exist if pricing coins is rude? <span class="icon">+</span></div>
+              <div class="faq-a"><div class="faq-a-wrap"><div class="faq-a-inner">We are aware of the irony. This is an academic exercise in <em>observational economics</em>. All valuations are derived from real-world service pricing — cleanup crews, tailors, arms dealers, hotel stays — not from any disclosed High Table rate card. <strong>The Table does not sanction this exchange.</strong></div></div></div>
+            </div>
+          </div>
+
+          <!-- Ledger -->
+          <div class="card" style="margin-top:8px;">
+            <div class="card-head">
+              <div>
+                <h2>Transaction Ledger</h2>
+                <div class="hsub">Canon v1 · real-world implied values (yr$, not adjusted)</div>
+              </div>
+              <button class="btn-ghost" id="export-btn">Export CSV</button>
+            </div>
+
+            <div class="filter-bar" id="filter-bar">
+              <button class="filt on" data-group="conf" data-val="all">All</button>
+              <button class="filt" data-group="conf" data-val="V">Verified</button>
+              <button class="filt" data-group="conf" data-val="I">Implied</button>
+              <button class="filt" data-group="conf" data-val="U">Uncertain</button>
+              <div class="filt-sep"></div>
+              <button class="filt on" data-group="film" data-val="all">All films</button>
+              <button class="filt" data-group="film" data-val="2014">JW1</button>
+              <button class="filt" data-group="film" data-val="2017">JW2</button>
+              <button class="filt" data-group="film" data-val="2019">JW3</button>
+              <button class="filt" data-group="film" data-val="2023">JW4</button>
+              <button class="filt" data-group="film" data-val="2025">Ballerina</button>
+              <button class="filt" data-group="film" data-val="2018">Continental</button>
+            </div>
+
+            <div class="ledger-scroll">
+              <table class="ledger">
+                <thead>
+                  <tr>
+                    <th style="width:70px">ID</th>
+                    <th style="width:56px">Year</th>
+                    <th>Transaction</th>
+                    <th style="text-align:right;width:72px">Coins</th>
+                    <th style="text-align:right;width:150px">Implied Value</th>
+                    <th style="width:100px">Confidence</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div><!-- /main-col -->
+
+        <!-- ── SIDEBAR ────────────────────────────────────────────────── -->
+        <div class="sidebar">
+
+          <!-- Acquire Widget -->
+          <div class="acquire-widget">
+            <div class="aw-head">
+              <div class="aw-head-top">
+                <h3>High Table Coin</h3>
+                <span class="strong-buy mono">⬆ STRONG BUY</span>
+              </div>
+              <div class="aw-desc">
+                Avg implied value <strong>$2,617</strong> — a <strong class="green">82% discount</strong> to Sommelier ceiling of $14,500. Favor arbitrage opportunity. The Table is mispricing this asset.
+              </div>
+              <div class="aw-meter">
+                <div class="aw-meter-fill"></div>
+              </div>
+              <div class="aw-meter-labels mono">
+                <span>$18 floor</span>
+                <span class="mid">$2,617 avg ↑</span>
+                <span>$14,500 ceiling</span>
+              </div>
+            </div>
+
+            <button class="aw-big-btn" id="aw-main-btn">Buy HITCoin (HITAB)</button>
+
+            <div class="aw-tabs">
+              <button class="aw-tab on" id="tab-buy" onclick="setTab('buy')">Buy</button>
+              <button class="aw-tab" id="tab-sell" onclick="setTab('sell')">Sell</button>
+              <button class="aw-tab" id="tab-hold" onclick="setTab('hold')">Hold</button>
+            </div>
+
+            <div class="aw-form" id="form-buy">
+              <div class="aw-row"><span class="lbl">Order type</span><span class="val">Favor tender <span class="chev">▾</span></span></div>
+              <div class="aw-row"><span class="lbl">Location</span><span class="val">NY Continental <span class="chev">▾</span></span></div>
+              <div class="aw-input-row"><input type="text" placeholder="Describe your service offer…"/></div>
+              <div class="aw-est"><span>Est. coins</span><strong>1 HITAB</strong></div>
+              <div class="aw-est"><span>Implied buy-in</span><strong class="green">~$2,617 avg</strong></div>
+              <div class="aw-div"></div>
+              <button class="aw-cta green-border">Submit Offer to The Table</button>
+            </div>
+
+            <div class="aw-form" id="form-sell" style="display:none;">
+              <div class="aw-row"><span class="lbl">Redeem for</span><span class="val">Service / Favor <span class="chev">▾</span></span></div>
+              <div class="aw-row"><span class="lbl">Target value</span><span class="val red">$14,500 ceiling</span></div>
+              <div class="aw-input-row"><input type="text" placeholder="What favor do you require?"/></div>
+              <div class="aw-est"><span>Coins to redeem</span><strong>1 HITAB</strong></div>
+              <div class="aw-est"><span>Warning</span><strong class="red">Do not ask price</strong></div>
+              <div class="aw-div"></div>
+              <button class="aw-cta red-border">Request Redemption</button>
+            </div>
+
+            <div class="aw-form" id="form-hold" style="display:none;">
+              <div class="hold-note">
+                <div class="hold-title">Analyst Note · Hold thesis</div>
+                Holding a coin means holding a <em>call option on an uncapped favor</em>. Historical ceiling is $14,500 but favors are unbounded. The Bowery King once received 7 bullets as a coin-equivalent. Intrinsic value is theoretical.
+                <div class="hold-disc">Hold rating: speculative. Not financial advice. Not any advice.</div>
+              </div>
+            </div>
+
+            <div class="aw-disclaimer">The Table does not guarantee equivalence. All transactions are final.</div>
+          </div>
+
+          <!-- Fictional Currencies -->
+          <div class="fc-widget">
+            <div class="fc-head">
+              <h3>Other Fictional Currencies</h3>
+              <p>Implied values across cinematic &amp; literary universes</p>
+            </div>
+            <div id="fc-list"></div>
+          </div>
+
+        </div><!-- /sidebar -->
+      </div><!-- /page-grid -->
+    </div><!-- /wrap -->
+  </main>
+</Base>
+
+<style is:global>
+/* ── LEDGER PAGE STYLES ─────────────────────────────────────────────────── */
+main { position: relative; z-index: 1; }
+
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 28px 60px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-bottom: 20px;
+}
+.breadcrumb a { color: var(--text-faint); text-decoration: none; transition: color 0.15s; }
+.breadcrumb a:hover { color: var(--text-dim); }
+.breadcrumb .sep { opacity: 0.4; }
+.breadcrumb .cur { color: var(--text-dim); }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 24px;
+  align-items: start;
+}
+.main-col { min-width: 0; }
+
+/* Price Hero */
+.price-hero { margin-bottom: 24px; }
+.hero-coin-row { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.coin-mark {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #ffe49a, var(--accent-hi) 35%, var(--accent) 60%, #6b5319 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 4px 16px var(--accent-glow), inset -2px -3px 8px rgba(0,0,0,0.25), inset 1px 2px 4px rgba(255,235,160,0.35);
+  position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+}
+.coin-mark::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; border: 1px solid rgba(58,44,14,0.45); }
+.coin-mark svg { width: 30px; height: 30px; position: relative; z-index: 1; }
+
+.title-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.hero-name  { font-size: 34px; font-weight: 600; letter-spacing: -0.7px; }
+.hero-sym   { font-size: 14px; color: var(--text-faint); font-weight: 500; }
+.hero-badge { font-size: 11px; padding: 3px 9px; border-radius: 5px; background: rgba(212,175,55,0.15); color: var(--accent-hi); border: 1px solid rgba(212,175,55,0.3); font-weight: 600; }
+
+.price-big  { font-size: 42px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
+.price-change { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 600; color: var(--red); margin-top: 6px; }
+.price-change .arr { font-size: 14px; }
+.vs-note { font-size: 12px; font-weight: 400; color: var(--text-faint); margin-left: 4px; }
+.price-sub  { font-size: 12px; color: var(--text-faint); margin-top: 4px; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.card-head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.card-head h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; }
+.card-head .hsub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+/* Chart tabs */
+.time-tabs { display: flex; gap: 2px; background: var(--bg-2); padding: 3px; border-radius: 7px; }
+.time-tabs button { background: transparent; color: var(--text-dim); border: none; padding: 5px 11px; font-size: 12px; border-radius: 5px; cursor: pointer; font-family: 'Geist Mono', monospace; font-weight: 500; transition: all 0.15s; white-space: nowrap; }
+.time-tabs button:hover { color: var(--text); }
+.time-tabs button.on { background: var(--surface-hi); color: var(--text); }
+
+.chart-body { padding: 18px 18px 8px; min-height: 360px; position: relative; }
+.chart-body svg { width: 100%; height: 340px; display: block; }
+.chart-legend { display: flex; gap: 18px; flex-wrap: wrap; padding: 10px 20px 16px; font-size: 12px; color: var(--text-dim); border-top: 1px solid var(--border); align-items: center; }
+.chart-legend .lg { display: flex; align-items: center; gap: 7px; }
+.chart-legend .sw { width: 12px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+.chart-legend .sw.dot { width: 8px; height: 8px; border-radius: 50%; }
+.chart-legend .sw.dashed { width: 16px; height: 0; border-top: 2px dashed rgba(240,204,90,0.6); background: transparent; }
+.chart-legend .spread-note { font-size: 10px; color: var(--text-faint); }
+
+/* Stats row */
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 16px 0; }
+.stat-cell { background: var(--surface); padding: 14px 16px; }
+.stat-cell .sl { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 500; margin-bottom: 5px; }
+.stat-cell .sv { font-size: 15px; font-weight: 600; color: var(--text); }
+.stat-cell .ss { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+/* Steps */
+.acquire-steps { margin: 20px 0; }
+.acquire-steps h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 4px; }
+.steps-sub { font-size: 13px; color: var(--text-dim); margin-bottom: 18px; }
+.steps-list { display: flex; flex-direction: column; }
+.step-item { display: grid; grid-template-columns: 40px 1fr; gap: 0 16px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); position: relative; }
+.step-item + .step-item { border-top: none; }
+.step-item:first-child { border-radius: 12px 12px 0 0; }
+.step-item:last-child  { border-radius: 0 0 12px 12px; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--border-hi); display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 600; color: var(--accent-hi); flex-shrink: 0; margin-top: 2px; }
+.step-connector { position: absolute; left: 36px; top: 46px; bottom: -1px; width: 1px; background: var(--border); z-index: 0; }
+.step-item:last-child .step-connector { display: none; }
+.step-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.step-desc  { font-size: 13px; color: var(--text-dim); line-height: 1.55; }
+.step-desc em { color: var(--accent-hi); font-style: normal; }
+
+/* FAQ */
+.faq-section { margin: 20px 0; }
+.faq-section h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 16px; }
+.faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; background: var(--surface); }
+.faq-q { padding: 15px 18px; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; transition: background 0.15s; user-select: none; }
+.faq-q:hover { background: var(--surface-2); }
+.faq-q .icon { font-size: 16px; color: var(--text-faint); transition: transform 0.2s, color 0.2s; flex-shrink: 0; }
+.faq-item.open .faq-q .icon { transform: rotate(45deg); color: var(--accent-hi); }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+.faq-a-wrap { overflow: hidden; }
+.faq-a-inner { padding: 12px 18px 16px; font-size: 13px; color: var(--text-dim); line-height: 1.65; border-top: 1px solid var(--border); }
+.faq-a-inner strong { color: var(--accent-hi); font-weight: 600; }
+.faq-a-inner em { color: var(--text); font-style: normal; }
+
+/* Filter bar */
+.filter-bar { padding: 12px 20px; display: flex; gap: 8px; border-bottom: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
+.filt { padding: 5px 11px; font-size: 12px; background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: 500; transition: all 0.15s; }
+.filt:hover { color: var(--text); border-color: var(--border-hi); }
+.filt.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.filt-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
+
+.ledger-scroll { max-height: 560px; overflow-y: auto; }
+table.ledger { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.ledger thead th { text-align: left; padding: 10px 20px; font-size: 11px; font-weight: 500; color: var(--text-faint); letter-spacing: 0.5px; text-transform: uppercase; border-bottom: 1px solid var(--border); background: var(--bg-2); position: sticky; top: 0; z-index: 2; }
+table.ledger td { padding: 12px 20px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+table.ledger tbody tr:hover { background: var(--surface-2); }
+table.ledger tbody tr:last-child td { border-bottom: none; }
+table.ledger tbody tr.hidden { display: none; }
+.tx-id { font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--text-dim); }
+.tx-yr { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--accent-hi); font-weight: 500; }
+.flow-cell { display: flex; flex-direction: column; gap: 2px; }
+.flow-cell .top { font-size: 13px; color: var(--text); font-weight: 500; }
+.flow-cell .sub { font-size: 12px; color: var(--text-dim); }
+.flow-cell .sub .arr { color: var(--accent); margin: 0 4px; }
+.q-cell { font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text); text-align: right; }
+.q-cell.big { color: var(--accent-hi); }
+.q-cell .u { display: block; font-size: 10px; color: var(--text-faint); font-weight: 500; letter-spacing: 0.5px; }
+.val-cell { text-align: right; font-family: 'Geist Mono', monospace; }
+.val-cell .v-total { font-size: 14px; font-weight: 600; color: var(--text); }
+.val-cell .v-per { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+.val-cell .v-per strong { color: var(--accent-hi); }
+.heatbar { margin-top: 3px; height: 2px; background: var(--bg-2); border-radius: 2px; overflow: hidden; position: relative; }
+.heatbar > span { position: absolute; top: 0; left: 0; height: 100%; background: var(--c); border-radius: 2px; }
+.conf { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.8px; padding: 3px 7px; border-radius: 5px; text-transform: uppercase; font-family: 'Geist Mono', monospace; }
+.conf.V { background: var(--green-bg); color: var(--green); }
+.conf.I  { background: rgba(212,175,55,0.12); color: var(--accent-hi); }
+.conf.R  { background: var(--blue-bg); color: var(--blue); }
+.conf.U  { background: var(--red-bg); color: var(--red); }
+.conf.X  { background: var(--surface-2); color: var(--text-dim); }
+
+/* Sidebar */
+.sidebar { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Acquire widget */
+.acquire-widget { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.aw-head { padding: 16px 18px 14px; }
+.aw-head h3 { font-size: 18px; font-weight: 600; }
+.aw-head-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.strong-buy { background: rgba(62,213,152,0.15); color: var(--green); border: 1px solid rgba(62,213,152,0.3); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; letter-spacing: 0.5px; }
+.aw-desc { font-size: 12px; color: var(--text-dim); line-height: 1.55; }
+.aw-desc strong { color: var(--accent-hi); }
+.aw-desc .green { color: var(--green); }
+.aw-meter { height: 4px; border-radius: 2px; background: var(--bg-2); overflow: hidden; margin-top: 10px; }
+.aw-meter-fill { height: 100%; width: 18%; background: linear-gradient(90deg, var(--blue), var(--accent-hi)); border-radius: 2px; }
+.aw-meter-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-faint); margin-top: 4px; }
+.aw-meter-labels .mid { color: var(--accent-hi); }
+.aw-big-btn { margin: 0 18px; padding: 12px; background: var(--green); color: #022c22; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; width: calc(100% - 36px); box-shadow: 0 4px 16px rgba(62,213,152,0.25); transition: filter 0.15s, transform 0.15s; }
+.aw-big-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.aw-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 14px 18px 0; background: var(--bg-2); border-radius: 9px; padding: 3px; }
+.aw-tab { background: transparent; color: var(--text-dim); border: none; padding: 7px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; border-radius: 7px; transition: all 0.15s; }
+.aw-tab.on { background: var(--surface-hi); color: var(--text); }
+.aw-form { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; }
+.aw-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.aw-row .lbl { color: var(--text-dim); }
+.aw-row .val { color: var(--text); font-weight: 500; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.aw-row .val.red { color: var(--red); }
+.aw-row .val .chev { font-size: 10px; color: var(--text-faint); }
+.aw-input-row { background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; align-items: center; transition: border-color 0.15s; }
+.aw-input-row:focus-within { border-color: var(--border-hi); }
+.aw-input-row input { background: transparent; border: none; color: var(--text); font-family: 'Geist Mono', monospace; font-size: 16px; font-weight: 600; width: 100%; outline: none; }
+.aw-est { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); padding: 0 2px; }
+.aw-est strong { color: var(--text); font-weight: 600; }
+.aw-est .green { color: var(--green); }
+.aw-est .red   { color: var(--red); }
+.aw-div { height: 1px; background: var(--border); margin: 4px 0; }
+.aw-cta { background: var(--surface-2); border: 1px solid var(--border-hi); color: var(--text); padding: 11px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; width: 100%; transition: background 0.15s; }
+.aw-cta:hover { background: var(--surface-hi); }
+.aw-cta.green-border { border-color: var(--green); color: var(--green); }
+.aw-cta.red-border   { border-color: var(--red);   color: var(--red);   }
+.aw-disclaimer { font-size: 11px; color: var(--text-faint); text-align: center; padding: 0 18px 14px; line-height: 1.5; }
+.hold-note { background: var(--bg-2); border-radius: 10px; padding: 14px; font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+.hold-title { font-weight: 600; color: var(--accent-hi); margin-bottom: 6px; }
+.hold-disc { color: var(--text-faint); font-size: 11px; margin-top: 10px; }
+.hold-note em { color: var(--text); font-style: normal; }
+
+/* FC widget */
+.fc-widget { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.fc-head { padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.fc-head h3 { font-size: 16px; font-weight: 600; }
+.fc-head p  { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+.fc-row { display: flex; align-items: center; gap: 11px; padding: 11px 18px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.12s; }
+.fc-row:last-child { border-bottom: none; }
+.fc-row:hover { background: var(--surface-2); }
+.fc-icon { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; font-family: 'Geist Mono', monospace; }
+.fc-info { flex: 1; min-width: 0; }
+.fc-name { font-size: 13px; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-universe { font-size: 11px; color: var(--text-faint); }
+.fc-change { font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.fc-change.up { color: var(--green); }
+.fc-change.dn { color: var(--red); }
+
+/* btn-ghost for export */
+.btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-weight: 500; font-size: 13px; cursor: pointer; font-family: inherit; transition: border-color 0.15s; }
+.btn-ghost:hover { border-color: var(--border-hi); }
+
+@media (max-width: 1100px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .stats-row { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 16px 16px 40px; }
+  .price-big { font-size: 32px; }
+  .hero-name { font-size: 22px; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+}
+</style>
+
+<script is:inline>
+// ── LOGO VARIANTS ─────────────────────────────────────────────────────────
+const LOGOS = {
+  table: {
+    large: (function(){
+      const pts = Array.from({length:12},(_,i)=>{const a=(i*30-90)*Math.PI/180;return `<circle cx="${(21+14.5*Math.cos(a)).toFixed(2)}" cy="${(21+14.5*Math.sin(a)).toFixed(2)}" r="2.2" fill="#4a3208"/>`;}).join('');
+      return `<svg viewBox="0 0 42 42" fill="none"><circle cx="21" cy="21" r="18" stroke="#5a3e0a" stroke-width="1.8"/><circle cx="21" cy="21" r="10" stroke="#5a3e0a" stroke-width="1.2" opacity="0.7"/>${pts}<text x="21" y="25" text-anchor="middle" font-size="9" font-weight="800" fill="#4a3208" font-family="Geist Mono,monospace" letter-spacing="1">HT</text></svg>`;
+    })(),
+  },
+};
+const el = document.getElementById('coin-logo');
+if (el) el.innerHTML = LOGOS.table.large;
+
+// ── LEDGER DATA ────────────────────────────────────────────────────────────
+const LEDGER = [
+  {id:"JW001",yr:2014,era:2014,payer:"John Wick",recip:"Charlie · Cleaner",desc:"Disposal of 12 dead bodies",q:12,val:45000,c:"V"},
+  {id:"JW002",yr:2014,era:2014,payer:"John Wick",recip:"Charon · NY Continental",desc:"One night's stay at the Continental",q:1,val:450,c:"V"},
+  {id:"JW003",yr:2014,era:2014,payer:"John Wick",recip:"Continental Bartender",desc:"One drink at the Continental bar",q:1,val:18,c:"V"},
+  {id:"JW004",yr:2014,era:2014,payer:"John Wick",recip:"Continental Doctor",desc:"Field stitches, in-suite",q:1,val:750,c:"I"},
+  {id:"JW005",yr:2014,era:2014,payer:"Winston",recip:"Charlie · Cleaner",desc:"Disposal of Ms. Perkins's body",q:1,val:3500,c:"I"},
+  {id:"JW006",yr:2017,era:2017,payer:"John Wick",recip:"Tailor · Rome",desc:"Bespoke tactical suit, Rome",q:1,val:4800,c:"I"},
+  {id:"JW007",yr:2017,era:2017,payer:"John Wick",recip:"The Sommelier",desc:"Full arsenal: pistols, rifle, explosive rounds",q:1,val:14500,c:"V"},
+  {id:"JW008",yr:2017,era:2017,payer:"John Wick",recip:"Charon · Rome Continental",desc:"One night's stay, Rome Continental",q:1,val:480,c:"I"},
+  {id:"JW009",yr:2017,era:2017,payer:"Santino D'Antonio",recip:"John Wick",desc:"Marker called: assassination of Gianna",q:null,val:null,c:"R"},
+  {id:"JW010",yr:2017,era:2017,payer:"John Wick",recip:"Aurelio · Tailor",desc:"Emergency suit repair + armour",q:1,val:2200,c:"I"},
+  {id:"JW011",yr:2019,era:2019,payer:"John Wick",recip:"Charon",desc:"Continental stay + stabling of horses",q:2,val:900,c:"I"},
+  {id:"JW012",yr:2019,era:2019,payer:"Winston",recip:"John Wick",desc:"One-hour head start; bought with coin",q:1,val:null,c:"U"},
+  {id:"JW013",yr:2019,era:2019,payer:"The Director",recip:"John Wick",desc:"Safe passage and medical aid, Belarus",q:1,val:1200,c:"I"},
+  {id:"JW014",yr:2019,era:2019,payer:"John Wick",recip:"The Bowery King",desc:"7 bullets delivered; debt acknowledged",q:7,val:null,c:"R"},
+  {id:"JW015",yr:2023,era:2023,payer:"John Wick",recip:"Koji · Osaka Continental",desc:"Emergency refuge, Osaka",q:1,val:520,c:"I"},
+  {id:"JW016",yr:2023,era:2023,payer:"John Wick",recip:"The Harbinger",desc:"Challenge issued; administrative coin",q:1,val:null,c:"R"},
+  {id:"JW017",yr:2023,era:2023,payer:"John Wick",recip:"Marquis de Gramont's camp",desc:"Loaned gear + transport, Paris",q:2,val:3200,c:"I"},
+  {id:"JW018",yr:2023,era:2023,payer:"John Wick",recip:"Chidi · Bodyguard",desc:"Hired blade, one assignment",q:1,val:6500,c:"I"},
+  {id:"JW019",yr:2023,era:2023,payer:"Shimazu Koji",recip:"John Wick",desc:"Sacrifice: life for passage",q:null,val:null,c:"X"},
+  {id:"JW020",yr:2023,era:2023,payer:"John Wick",recip:"Caine",desc:"Duel by proxy arrangement",q:1,val:null,c:"U"},
+  {id:"JW021",yr:2023,era:2023,payer:"The Bowery King",recip:"John Wick",desc:"Army of homeless operatives, Berlin",q:4,val:8000,c:"I"},
+  {id:"JW022",yr:2023,era:2023,payer:"John Wick",recip:"Nobody",desc:"IOU redeemed: child's life",q:1,val:12000,c:"I"},
+  {id:"CON001",yr:2018,era:2018,payer:"Miles · Manager",recip:"Charlie",desc:"Cleanup post-insurrection, Continental NY",q:5,val:17500,c:"V"},
+  {id:"CON002",yr:2018,era:2018,payer:"Winston",recip:"John Wick",desc:"Marker of safe passage, post-excommunicado",q:1,val:null,c:"R"},
+  {id:"BAL001",yr:2025,era:2025,payer:"Eve Macarro",recip:"Charon's estate",desc:"Continental access, Rome",q:2,val:960,c:"I"},
+  {id:"BAL002",yr:2025,era:2025,payer:"Eve Macarro",recip:"The Director",desc:"Assassination contract: Winston",q:1,val:11000,c:"I"},
+];
+
+const CONF_LABELS = {V:'Verified',I:'Implied',R:'Reference',U:'Uncertain',X:'N/A'};
+const maxPerCoin = Math.max(...LEDGER.filter(r=>r.val&&r.q).map(r=>r.val/r.q));
+const bandColor  = {low:'var(--blue)',mid:'var(--accent-hi)',high:'var(--red)'};
+
+function valBand(v){return v<=500?'low':v<=5000?'mid':'high';}
+
+function buildRow(r){
+  const perCoin = (r.val&&r.q)?r.val/r.q:null;
+  const pct     = perCoin?Math.min(perCoin/maxPerCoin*100,100).toFixed(1):0;
+  const clr     = perCoin?bandColor[valBand(perCoin)]:'var(--text-faint)';
+  const valCell = r.val
+    ?`<div class="val-cell"><div class="v-total">$${r.val.toLocaleString()}</div>${perCoin?`<div class="v-per"><strong>$${Math.round(perCoin).toLocaleString()}</strong>/coin</div><div class="heatbar"><span style="--c:${clr};width:${pct}%"></span></div>`:''}</div>`
+    :`<div class="val-cell" style="font-size:13px;font-style:italic;color:var(--text-faint)">Not priced</div>`;
+  const tr = document.createElement('tr');
+  tr.dataset.conf = r.c;
+  tr.dataset.era  = r.era;
+  tr.innerHTML=`<td class="tx-id">${r.id}</td><td class="tx-yr">${r.yr}</td><td><div class="flow-cell"><div class="top">${r.desc}</div><div class="sub">${r.payer}<span class="arr">→</span>${r.recip}</div></div></td><td><div class="q-cell ${r.q>=5?'big':''}">${r.q??'—'}<span class="u">${r.q?'coin':'n/a'}</span></div></td><td>${valCell}</td><td><span class="conf ${r.c}">${CONF_LABELS[r.c]}</span></td>`;
+  return tr;
+}
+
+const tbody = document.getElementById('ledger-tbody');
+LEDGER.forEach(r=>tbody.appendChild(buildRow(r)));
+
+// Filters
+let activeConf='all', activeFilm='all';
+function applyFilters(){
+  tbody.querySelectorAll('tr').forEach(tr=>{
+    const okConf = activeConf==='all'||tr.dataset.conf===activeConf;
+    const okFilm = activeFilm==='all'||tr.dataset.era===activeFilm;
+    tr.classList.toggle('hidden',!(okConf&&okFilm));
+  });
+}
+document.getElementById('filter-bar').addEventListener('click',e=>{
+  const btn=e.target.closest('.filt');
+  if(!btn)return;
+  const {group,val}=btn.dataset;
+  document.querySelectorAll(`.filt[data-group="${group}"]`).forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  if(group==='conf')activeConf=val;
+  if(group==='film')activeFilm=val;
+  applyFilters();
+});
+
+// Chart
+const ERA_YEARS={'JW1':[2014],'JW2':[2017],'JW3':[2019],'Ball.':[2025],'all':null};
+const pricedTx=LEDGER.filter(r=>r.val&&r.q).map(r=>({...r,perCoin:r.val/r.q}));
+
+function buildChart(eraKey){
+  const yf=ERA_YEARS[eraKey];
+  const txs=yf?pricedTx.filter(r=>yf.includes(r.era)):pricedTx;
+  if(!txs.length){document.getElementById('chart').innerHTML='<div style="display:flex;align-items:center;justify-content:center;height:340px;color:var(--text-faint);font-size:13px;">No priced transactions for this era.</div>';return;}
+  const byYr={};
+  txs.forEach(r=>{if(!byYr[r.yr])byYr[r.yr]={vals:[],txs:[]};byYr[r.yr].vals.push(r.perCoin);byYr[r.yr].txs.push(r);});
+  const yrStats=Object.entries(byYr).map(([y,d])=>{
+    const s=[...d.vals].sort((a,b)=>a-b);
+    return{yr:+y,min:s[0],max:s[s.length-1],avg:d.vals.reduce((a,b)=>a+b,0)/d.vals.length,median:s[Math.floor(s.length/2)],count:d.vals.length};
+  }).sort((a,b)=>a.yr-b.yr);
+  const W=900,H=340,pL=56,pT=28,pR=28,pB=64,iW=W-pL-pR,iH=H-pT-pB;
+  const minL=Math.log10(10),maxL=Math.log10(20000);
+  const xRange=yf?[yf[0]-0.5,yf[0]+0.5]:[2013.5,2026];
+  const xSpan=xRange[1]-xRange[0];
+  const xOf=y=>pL+((y-xRange[0])/xSpan)*iW;
+  const yOf=v=>pT+iH-((Math.log10(Math.max(v,10))-minL)/(maxL-minL))*iH;
+  let grid='';
+  [10,100,1000,10000].forEach(v=>{grid+=`<line x1="${pL}" y1="${yOf(v)}" x2="${pL+iW}" y2="${yOf(v)}" stroke="#232a3b" stroke-width="1" stroke-dasharray="3,4"/><text x="${pL-10}" y="${yOf(v)+4}" fill="#505a72" font-size="11" text-anchor="end" font-family="Geist Mono">$${v>=1000?(v/1000)+'k':v}</text>`;});
+  [30,300,3000].forEach(v=>{grid+=`<line x1="${pL}" y1="${yOf(v)}" x2="${pL+iW}" y2="${yOf(v)}" stroke="#1a2030" stroke-width="0.5" stroke-dasharray="1,5"/>`;});
+  const labelYears=yf??[2014,2017,2019,2023,2025];
+  const filmNames={2014:'JW1',2017:'JW2',2019:'JW3',2023:'JW4 / Cont.',2025:'Ballerina'};
+  let yrlbls='';
+  labelYears.forEach(y=>{yrlbls+=`<text x="${xOf(y)}" y="${pT+iH+18}" fill="#505a72" font-size="11" text-anchor="middle" font-family="Geist Mono">${y}</text><line x1="${xOf(y)}" y1="${pT+iH}" x2="${xOf(y)}" y2="${pT+iH+5}" stroke="#2e374d" stroke-width="1"/>`;if(filmNames[y])yrlbls+=`<text x="${xOf(y)}" y="${pT+iH+36}" fill="#8892aa" font-size="10" text-anchor="middle" font-family="Geist" font-weight="500">${filmNames[y]}</text>`;});
+  let candles='';
+  yrStats.forEach(s=>{
+    const cx=xOf(s.yr),yMin=yOf(s.min),yMax=yOf(s.max),yAvg=yOf(s.avg),yMed=yOf(s.median),bw=22;
+    const sp=s.max/s.min,sc=sp>100?'var(--red)':sp>10?'var(--accent-hi)':'var(--blue)';
+    candles+=`<line x1="${cx}" y1="${yMax}" x2="${cx}" y2="${yMin}" stroke="${sc}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>`;
+    const bt=Math.min(yAvg,yMed),bb=Math.max(yAvg,yMed),bh=Math.max(bb-bt,4);
+    candles+=`<rect x="${cx-bw/2}" y="${bt}" width="${bw}" height="${bh}" rx="3" fill="${sc}" opacity="0.25" stroke="${sc}" stroke-width="1"/>`;
+    candles+=`<line x1="${cx-bw/2-4}" y1="${yAvg}" x2="${cx+bw/2+4}" y2="${yAvg}" stroke="${sc}" stroke-width="2.5" stroke-linecap="round"/>`;
+    candles+=`<line x1="${cx-8}" y1="${yMax}" x2="${cx+8}" y2="${yMax}" stroke="${sc}" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>`;
+    candles+=`<line x1="${cx-8}" y1="${yMin}" x2="${cx+8}" y2="${yMin}" stroke="${sc}" stroke-width="1.5" opacity="0.7" stroke-linecap="round"/>`;
+    if(sp>1.5)candles+=`<text x="${cx}" y="${yMax-8}" text-anchor="middle" fill="${sc}" font-size="10" font-family="Geist Mono" font-weight="600">${sp>=100?Math.round(sp)+'×':sp.toFixed(0)+'×'}</text>`;
+  });
+  const jc={};txs.forEach(p=>{jc[p.yr]=(jc[p.yr]||0)+1;});const ic={};
+  let dots='';
+  txs.forEach(p=>{ic[p.yr]=ic[p.yr]||0;const tot=jc[p.yr],idx=ic[p.yr];const jx=tot===1?xOf(p.yr):xOf(p.yr)+(idx-(tot-1)/2)*14;ic[p.yr]++;const clr=p.perCoin>5000?'var(--red)':p.perCoin>500?'var(--accent-hi)':'var(--blue)';dots+=`<circle cx="${jx}" cy="${yOf(p.perCoin)}" r="5" fill="${clr}" stroke="#0a0d14" stroke-width="1.5" opacity="0.9"><title>${p.id}: ${p.desc} — $${Math.round(p.perCoin).toLocaleString()}/coin</title></circle>`;});
+  let avgLine='',avgFill='';
+  if(yrStats.length>1){const d=`M ${xOf(yrStats[0].yr)} ${yOf(yrStats[0].avg)}`+yrStats.slice(1).map(s=>` L ${xOf(s.yr)} ${yOf(s.avg)}`).join('');avgLine=`<path d="${d}" fill="none" stroke="#f0cc5a" stroke-width="1.5" stroke-dasharray="5,3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>`;avgFill=`<path d="${d} L ${xOf(yrStats[yrStats.length-1].yr)} ${pT+iH} L ${xOf(yrStats[0].yr)} ${pT+iH} Z" fill="url(#avg-grad)"/>`;;}
+  const calloutDefs=[{id:"JW003",text:"$18 · bar drink",dy:18,anchor:"middle",dx:0},{id:"JW007",text:"$14.5K · arsenal",dy:-12,anchor:"end",dx:-8},{id:"JW022",text:"$12K · life saved",dy:-12,anchor:"start",dx:8}];
+  let callouts='';
+  calloutDefs.forEach(c=>{const p=txs.find(x=>x.id===c.id);if(!p)return;const clr=p.perCoin>5000?'var(--red)':p.perCoin>500?'var(--accent-hi)':'var(--blue)';callouts+=`<text x="${xOf(p.yr)+c.dx}" y="${yOf(p.perCoin)+c.dy}" fill="${clr}" font-size="10" font-family="Geist" font-weight="600" text-anchor="${c.anchor}">${c.text}</text>`;});
+  document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="avg-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.15"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><text x="${pL}" y="${pT-10}" fill="#505a72" font-size="10" font-family="Geist Mono" letter-spacing="0.5">USD / coin (log scale) · bars = spread per year · tick = avg</text>${grid}${yrlbls}${avgFill}${avgLine}${candles}${dots}${callouts}</svg>`;
+}
+
+document.getElementById('chart-tabs').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-era]');
+  if(!btn)return;
+  document.querySelectorAll('#chart-tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  buildChart(btn.dataset.era);
+});
+buildChart('all');
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>q.closest('.faq-item').classList.toggle('open'));
+});
+
+// Tabs
+function setTab(t){
+  ['buy','sell','hold'].forEach(id=>{
+    document.getElementById('tab-'+id).classList.toggle('on',id===t);
+    document.getElementById('form-'+id).style.display=id===t?'flex':'none';
+  });
+  const btn=document.getElementById('aw-main-btn');
+  if(t==='buy'){btn.textContent='Buy HITCoin (HITAB)';btn.style.background='var(--green)';btn.style.boxShadow='0 4px 16px rgba(62,213,152,0.25)';btn.style.color='#022c22';}
+  else if(t==='sell'){btn.textContent='Redeem HITCoin (HITAB)';btn.style.background='var(--red)';btn.style.boxShadow='0 4px 16px rgba(255,77,107,0.25)';btn.style.color='#fff';}
+  else{btn.textContent='Hold Position';btn.style.background='var(--accent)';btn.style.boxShadow='0 4px 16px var(--accent-glow)';btn.style.color='#1a1408';}
+}
+
+// Fictional currencies
+const FC=[
+  {name:"Galactic Credit",sym:"GAL",universe:"Star Wars",change:+12.4,bg:"#f0cc5a",fg:"#1a1408"},
+  {name:"Gringotts Galleon",sym:"GNG",universe:"Harry Potter",change:-2.1,bg:"#a265ff",fg:"#fff"},
+  {name:"Beskar Ingot",sym:"BSK",universe:"The Mandalorian",change:+5.7,bg:"#94a3b8",fg:"#0f172a"},
+  {name:"Gold Dragon",sym:"GLD",universe:"Game of Thrones",change:-8.3,bg:"#fb923c",fg:"#fff"},
+  {name:"Gold-Pressed Latinum",sym:"GPL",universe:"Star Trek DS9",change:+0.3,bg:"#34d399",fg:"#022c22"},
+  {name:"Nuka-Cola Cap",sym:"NCC",universe:"Fallout",change:+22.1,bg:"#4ade80",fg:"#052e16"},
+  {name:"Septim",sym:"SEP",universe:"The Elder Scrolls",change:-1.2,bg:"#60a5fa",fg:"#0c1a2e"},
+  {name:"Ankh-Morpork Dollar",sym:"AMD",universe:"Discworld",change:-34.5,bg:"#f472b6",fg:"#fff"},
+];
+const fcList=document.getElementById('fc-list');
+FC.forEach(c=>{const up=c.change>=0;const row=document.createElement('div');row.className='fc-row';row.innerHTML=`<div class="fc-icon" style="background:${c.bg};color:${c.fg}">${c.sym.slice(0,2)}</div><div class="fc-info"><div class="fc-name">${c.name}</div><div class="fc-universe">${c.universe}</div></div><div class="fc-change ${up?'up':'dn'}">${up?'+':''}${c.change.toFixed(2)}%</div>`;fcList.appendChild(row);});
+
+// CSV export
+document.getElementById('export-btn').addEventListener('click',()=>{
+  const h=['ID','Year','Description','Payer','Recipient','Coins','Total Value ($)','Per-Coin Value ($)','Confidence'];
+  const rows=LEDGER.map(r=>{const pc=(r.val&&r.q)?Math.round(r.val/r.q):'';return[r.id,r.yr,`"${r.desc}"`,`"${r.payer}"`,`"${r.recip}"`,r.q??'',r.val??'',pc,{V:'Verified',I:'Implied',R:'Reference',U:'Uncertain',X:'N/A'}[r.c]].join(',');});
+  const csv=[h.join(','),...rows].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='hitcoin-ledger-v1.csv';a.click();
+});
+</script>
