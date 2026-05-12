@@ -319,35 +319,20 @@ nav.top .links a.on {
   max-width: 56ch;
 }
 
-.hero-secondary {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  overflow: hidden;
+.hero-summary {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 72ch;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--border);
 }
 
-.hs-stat {
-  background: var(--surface);
-  padding: var(--s-3) var(--s-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-1);
-}
-
-.hs-lbl {
-  font-size: 11px;
-  color: var(--text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-weight: 500;
-}
-.hs-val {
-  font-size: 15px;
+.hs-mono {
+  font-family: 'Geist Mono', monospace;
   font-weight: 600;
   color: var(--text);
+  letter-spacing: 0.3px;
 }
 
 .coin-mark {
@@ -491,9 +476,25 @@ nav.top .links a.on {
 }
 
 .chart-legend .sw.dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
+}
+
+.chart-legend .sw.bar {
+  width: 16px;
+  height: 8px;
+  background: transparent;
+  border: 1px solid var(--accent-hi);
+  border-radius: 2px;
+}
+
+.chart-legend .lg-code {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  color: var(--accent-hi);
+  font-weight: 600;
+  margin-right: var(--s-1);
 }
 
 /* ── NOTABLE REDEMPTIONS ──────────────────────────────────────────────────── */
@@ -625,7 +626,17 @@ nav.top .links a.on {
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.4px;
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--s-1);
+}
+
+.faq-section .sub {
+  font-family: 'Geist Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: var(--s-5);
+  max-width: 72ch;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
 }
 
 .faq-item {
@@ -910,7 +921,7 @@ table.ledger tbody tr.empty-row td.empty-cell {
 }
 
 .aw-big-btn {
-  margin: 0 var(--s-4);
+  margin: var(--s-3) var(--s-4) 0;
   padding: var(--s-3);
   background: var(--accent);
   color: #1a1408;
@@ -1108,58 +1119,62 @@ table.ledger tbody tr.empty-row td.empty-cell {
   overflow: hidden;
 }
 
-.fc-head { padding: 14px 18px; border-bottom: 1px solid var(--border); }
-.fc-head h3 { font-size: 16px; font-weight: 600; }
-.fc-head p  { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+.fc-head { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--border); }
+.fc-head h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
+.fc-head p {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: var(--s-1);
+  letter-spacing: 0.2px;
+}
 
 .fc-row {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 18px;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
   border-bottom: 1px solid var(--border);
-  cursor: pointer;
   transition: background 0.12s;
 }
 
 .fc-row:last-child { border-bottom: none; }
 .fc-row:hover { background: var(--surface-2); }
 
-.fc-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 700;
+.fc-mark {
   font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-faint);
+  letter-spacing: 0.5px;
+  text-align: right;
 }
 
-.fc-info { flex: 1; min-width: 0; }
+.fc-info { min-width: 0; }
 
 .fc-name {
   font-size: 13px;
   font-weight: 500;
   color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  letter-spacing: -0.1px;
 }
 
-.fc-universe { font-size: 11px; color: var(--text-faint); }
-
-.fc-change {
+.fc-universe {
   font-family: 'Geist Mono', monospace;
-  font-size: 13px;
-  font-weight: 600;
-  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 1px;
 }
 
-.fc-change.up { color: var(--green); }
-.fc-change.dn { color: var(--red); }
+.fc-ticker {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  align-self: baseline;
+  letter-spacing: 0.5px;
+}
 
 /* ── FOOTER ───────────────────────────────────────────────────────────────── */
 footer.ft {
@@ -1178,6 +1193,141 @@ footer.ft {
 .ft-right { text-align: right; align-items: flex-end; }
 .ft-line { line-height: 1.5; }
 .ft-faint { color: var(--text-faint); }
+
+/* ── REPLY MODAL ──────────────────────────────────────────────────────────── */
+.reply-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(5, 7, 11, 0.78);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-5);
+}
+.reply-overlay.open { display: flex; }
+
+.reply-card {
+  background: #0c1018;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--r-lg);
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+.reply-stamp {
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-5);
+  overflow: hidden;
+}
+
+.reply-stamp-ring {
+  position: absolute;
+  inset: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  font-family: 'Geist Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  text-indent: 0;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+}
+
+.reply-stamp-text {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+  z-index: 1;
+}
+
+.reply-content {
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.reply-meta {
+  font-family: 'Geist Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.reply-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.reply-body {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.reply-quote {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-style: italic;
+  line-height: 1.6;
+  padding-left: var(--s-3);
+  border-left: 2px solid var(--accent);
+  margin: var(--s-2) 0;
+}
+
+.reply-quote.hidden { display: none; }
+
+.reply-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+  border-top: 1px solid var(--border);
+  padding-top: var(--s-4);
+}
+
+.reply-sig {
+  font-family: 'Geist Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.reply-close { width: auto; flex-shrink: 0; }
+
+@media (max-width: 520px) {
+  .reply-card { grid-template-columns: 1fr; max-width: 100%; }
+  .reply-stamp { border-right: none; border-bottom: 1px solid var(--border); padding: var(--s-5) var(--s-4); }
+  .reply-stamp-ring { inset: 14px 30%; }
+  .reply-foot { flex-direction: column; align-items: stretch; }
+  .reply-sig { text-align: center; }
+}
 
 /* ── TWEAKS PANEL ─────────────────────────────────────────────────────────── */
 #tweaks-panel {
@@ -1334,8 +1484,7 @@ footer.ft {
 
   <div class="nav-right">
     <button class="btn-ghost mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation">☰</button>
-    <button class="btn-ghost">Records</button>
-    <button class="btn-primary">Petition the Table</button>
+    <button class="btn-primary" id="nav-petition">Petition the Table</button>
   </div>
 </nav>
 
@@ -1381,20 +1530,9 @@ footer.ft {
           </div>
         </div>
 
-        <div class="hero-secondary">
-          <div class="hs-stat">
-            <span class="hs-lbl">Avg implied value</span>
-            <span class="hs-val mono">$2,617</span>
-          </div>
-          <div class="hs-stat">
-            <span class="hs-lbl">Range per coin</span>
-            <span class="hs-val mono">$18 → $14,500</span>
-          </div>
-          <div class="hs-stat">
-            <span class="hs-lbl">Priced redemptions</span>
-            <span class="hs-val mono">16 of 26</span>
-          </div>
-        </div>
+        <p class="hero-summary">
+          <span class="hs-mono">$2,617</span> average across <span class="hs-mono">16</span> priced redemptions, ranging <span class="hs-mono">$18</span> → <span class="hs-mono">$14,500</span> per coin. Ten more redemptions involve favors that were never priced and are excluded from the average.
+        </p>
       </div>
 
       <!-- Chart -->
@@ -1414,11 +1552,14 @@ footer.ft {
         </div>
         <div class="chart-body" id="chart"></div>
         <div class="chart-legend">
-          <div class="lg"><span class="sw" style="background:var(--accent-hi);opacity:0.6;height:1px;border-top:2px dashed var(--accent-hi);border-radius:0;background:transparent;width:16px;"></span>Avg per-year (dashed)</div>
-          <div class="lg"><span class="sw dot" style="background:var(--blue)"></span>Low tx (≤$500)</div>
-          <div class="lg"><span class="sw dot" style="background:var(--accent-hi)"></span>Mid tx ($500–$5k)</div>
-          <div class="lg"><span class="sw dot" style="background:var(--red)"></span>High tx (>$5k)</div>
-          <div class="lg"><span style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--text-faint)">N×</span><span style="margin-left:5px">spread ratio per year</span></div>
+          <div class="lg"><span class="sw bar"></span>Annual range, low to high</div>
+          <div class="lg">
+            <span class="sw dot" style="background:var(--blue)"></span>
+            <span class="sw dot" style="background:var(--accent-hi)"></span>
+            <span class="sw dot" style="background:var(--red)"></span>
+            Each redemption (low / mid / high band)
+          </div>
+          <div class="lg"><span class="lg-code">N×</span>spread ratio per year</div>
         </div>
       </div>
 
@@ -1491,6 +1632,7 @@ footer.ft {
       <!-- FAQ -->
       <div class="faq-section">
         <h3>Frequently Asked Questions</h3>
+        <div class="sub">Drawn from observed transactions, Continental protocol, and questions the Table has explicitly refused to answer.</div>
 
         <div class="faq-item open">
           <div class="faq-q">Why is the per-coin value so volatile? <span class="icon">+</span></div>
@@ -1528,7 +1670,7 @@ footer.ft {
         <div class="card-head">
           <div>
             <h2>Transaction Ledger</h2>
-            <div class="hsub">Canon v1 · real-world implied values (yr$, not adjusted)</div>
+            <div class="hsub">Canon v1 · values in year-of-release dollars (not inflation-adjusted)</div>
           </div>
           <button class="btn-ghost" id="export-btn">Export CSV</button>
         </div>
@@ -1577,10 +1719,10 @@ footer.ft {
     <div class="sidebar">
 
       <!-- Buy / Sell / Hold Widget -->
-      <div class="acquire-widget">
+      <div class="acquire-widget" id="widget-anchor">
         <div class="aw-head">
           <div class="aw-titlerow">
-            <h3>HITAB · Acquire / Redeem</h3>
+            <h3>HITAB · Position</h3>
             <span class="aw-status">Observational · Unrated</span>
           </div>
           <div class="aw-thesis">
@@ -1598,8 +1740,6 @@ footer.ft {
           </div>
         </div>
 
-        <button class="aw-big-btn" id="aw-main-btn">Petition the Table</button>
-
         <div class="aw-tabs">
           <button class="aw-tab on" id="tab-buy" onclick="setTab('buy')">Acquire</button>
           <button class="aw-tab" id="tab-sell" onclick="setTab('sell')">Redeem</button>
@@ -1609,14 +1749,14 @@ footer.ft {
         <div class="aw-form" id="form-buy">
           <div class="aw-row">
             <span class="lbl">Tender type</span>
-            <span class="val">Favor offered <span class="chevron">▾</span></span>
+            <span class="val">Favor offered</span>
           </div>
           <div class="aw-row">
             <span class="lbl">Continental</span>
-            <span class="val">NY · Bowery <span class="chevron">▾</span></span>
+            <span class="val">NY · Bowery</span>
           </div>
           <div class="aw-input-row">
-            <input type="text" placeholder="Describe the service you would render…" disabled/>
+            <input type="text" id="buy-input" placeholder="Describe the service you would render…"/>
           </div>
           <div class="aw-est">
             <span>Coins implied</span>
@@ -1626,21 +1766,19 @@ footer.ft {
             <span>Reference value</span>
             <strong>~$2,617 avg</strong>
           </div>
-          <div class="aw-divider"></div>
-          <button class="aw-cta">Submit Offer to the Table</button>
         </div>
 
         <div class="aw-form" id="form-sell" style="display:none;">
           <div class="aw-row">
             <span class="lbl">Redeem for</span>
-            <span class="val">Service or favor <span class="chevron">▾</span></span>
+            <span class="val">Service or favor</span>
           </div>
           <div class="aw-row">
             <span class="lbl">Reference ceiling</span>
             <span class="val">$14,500 · Sommelier</span>
           </div>
           <div class="aw-input-row">
-            <input type="text" placeholder="What favor do you require?" disabled/>
+            <input type="text" id="sell-input" placeholder="What favor do you require?"/>
           </div>
           <div class="aw-est">
             <span>Coins to surrender</span>
@@ -1650,8 +1788,6 @@ footer.ft {
             <span>Pricing protocol</span>
             <strong>Do not ask</strong>
           </div>
-          <div class="aw-divider"></div>
-          <button class="aw-cta">Request Redemption</button>
         </div>
 
         <div class="aw-form" id="form-hold" style="display:none;">
@@ -1662,14 +1798,16 @@ footer.ft {
           </div>
         </div>
 
-        <div class="aw-disclaimer">The Table does not guarantee equivalence. All transactions are final. This widget does not transact.</div>
+        <div class="aw-divider"></div>
+        <button class="aw-big-btn" id="aw-main-btn" data-action="acquire">Submit Offer to the Table</button>
+        <div class="aw-disclaimer">The Table does not guarantee equivalence. All transactions are final.</div>
       </div>
 
       <!-- Fictional Currencies -->
       <div class="fc-widget">
         <div class="fc-head">
-          <h3>Other Fictional Currencies</h3>
-          <p>Implied values across cinematic &amp; literary universes</p>
+          <h3>Currencies the Table does not recognize</h3>
+          <p>Other fictional tenders. Listed without endorsement, valuation, or comment.</p>
         </div>
         <div id="fc-list"></div>
       </div>
@@ -1689,6 +1827,26 @@ footer.ft {
   </footer>
 
 </div><!-- /wrap -->
+
+<!-- ══ TABLE'S REPLY MODAL ════════════════════════════════════════════════════ -->
+<div class="reply-overlay" id="reply-overlay" aria-hidden="true">
+  <div class="reply-card" role="dialog" aria-modal="true" aria-labelledby="reply-title">
+    <div class="reply-stamp">
+      <span class="reply-stamp-ring">DECLINED · UNSANCTIONED · DECLINED</span>
+      <span class="reply-stamp-text">SEAL OF<br/>THE TABLE</span>
+    </div>
+    <div class="reply-content">
+      <div class="reply-meta">A reply from the Table</div>
+      <h2 class="reply-title" id="reply-title">Your petition has been declined.</h2>
+      <p class="reply-body" id="reply-body">The Table does not negotiate via web form.</p>
+      <blockquote class="reply-quote" id="reply-quote"></blockquote>
+      <div class="reply-foot">
+        <span class="reply-sig">— C. Marquis, Continental Records</span>
+        <button class="aw-cta reply-close" id="reply-close">Acknowledge</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ══ TWEAKS PANEL ══════════════════════════════════════════════════════════ -->
 <div id="tweaks-panel">
@@ -1930,7 +2088,7 @@ function applyFilters() {
       empty.className = 'empty-row';
       empty.innerHTML = `<td colspan="6" class="empty-cell">
         <div class="empty-title">No transactions match these filters.</div>
-        <div class="empty-sub">The Table maintains no record of what does not exist. Adjust your criteria.</div>
+        <div class="empty-sub">The Table maintains no record of what does not exist. Try a different filter.</div>
       </td>`;
       tbody.appendChild(empty);
     }
@@ -2131,28 +2289,27 @@ buildChart('all');
 <script>
 // ── FICTIONAL CURRENCIES ─────────────────────────────────────────────────────
 const FICTIONAL_COINS = [
-  { name:"Galactic Credit",       sym:"GAL", universe:"Star Wars",          change:+12.4, bg:"#f0cc5a", fg:"#1a1408" },
-  { name:"Gringotts Galleon",     sym:"GNG", universe:"Harry Potter",       change:-2.1,  bg:"#a265ff", fg:"#fff" },
-  { name:"Beskar Ingot",          sym:"BSK", universe:"The Mandalorian",    change:+5.7,  bg:"#94a3b8", fg:"#0f172a" },
-  { name:"Gold Dragon",           sym:"GLD", universe:"Game of Thrones",    change:-8.3,  bg:"#fb923c", fg:"#fff" },
-  { name:"Gold-Pressed Latinum",  sym:"GPL", universe:"Star Trek DS9",      change:+0.3,  bg:"#34d399", fg:"#022c22" },
-  { name:"Nuka-Cola Cap",         sym:"NCC", universe:"Fallout",            change:+22.1, bg:"#4ade80", fg:"#052e16" },
-  { name:"Septim",                sym:"SEP", universe:"The Elder Scrolls",  change:-1.2,  bg:"#60a5fa", fg:"#0c1a2e" },
-  { name:"Ankh-Morpork Dollar",   sym:"AMD", universe:"Discworld",          change:-34.5, bg:"#f472b6", fg:"#fff" },
+  { name: "Galactic Credit",      sym: "GAL", universe: "Star Wars" },
+  { name: "Gringotts Galleon",    sym: "GNG", universe: "Harry Potter" },
+  { name: "Beskar Ingot",         sym: "BSK", universe: "The Mandalorian" },
+  { name: "Gold Dragon",          sym: "GLD", universe: "A Song of Ice and Fire" },
+  { name: "Gold-Pressed Latinum", sym: "GPL", universe: "Star Trek DS9" },
+  { name: "Nuka-Cola Cap",        sym: "NCC", universe: "Fallout" },
+  { name: "Septim",               sym: "SEP", universe: "The Elder Scrolls" },
+  { name: "Ankh-Morpork Dollar",  sym: "AMD", universe: "Discworld" },
 ];
 
 const fcList = document.getElementById('fc-list');
-FICTIONAL_COINS.forEach(c => {
-  const up  = c.change >= 0;
+FICTIONAL_COINS.forEach((c, i) => {
   const row = document.createElement('div');
   row.className = 'fc-row';
   row.innerHTML = `
-    <div class="fc-icon" style="background:${c.bg};color:${c.fg}">${c.sym.slice(0,2)}</div>
+    <div class="fc-mark">${String(i + 1).padStart(2, '0')}</div>
     <div class="fc-info">
       <div class="fc-name">${c.name}</div>
       <div class="fc-universe">${c.universe}</div>
     </div>
-    <div class="fc-change ${up?'up':'dn'}">${up?'+':''}${c.change.toFixed(2)}%</div>
+    <div class="fc-ticker">${c.sym}</div>
   `;
   fcList.appendChild(row);
 });
@@ -2164,6 +2321,55 @@ document.querySelectorAll('.faq-q').forEach(q => {
   });
 });
 
+// ── TABLE'S REPLY MODAL ──────────────────────────────────────────────────────
+const REPLIES = {
+  acquire: {
+    title: 'Your petition has been declined.',
+    body: 'The Table does not negotiate via web form. A representative is dispatched only when a debt is owed; you owe none.',
+    quote: '“The rules are the only thing that separate us from the animals.” — Winston',
+  },
+  redeem: {
+    title: 'Redemption requires presence.',
+    body: 'A coin is surrendered in person, to a Continental manager, after a verbal request. No exceptions, including this one.',
+    quote: '“The peg is 1 coin = 1 favor. Pricing the favor is considered rude.”',
+  },
+  hold: {
+    title: 'The Table acknowledges.',
+    body: 'You hold. This is, of course, the only correct action. The coin appreciates in optionality each year it remains unspent.',
+    quote: '“No service menu exists. Ask Charon. (Charon will not answer.)”',
+  },
+};
+
+const replyOverlay = document.getElementById('reply-overlay');
+const replyTitle   = document.getElementById('reply-title');
+const replyBody    = document.getElementById('reply-body');
+const replyQuote   = document.getElementById('reply-quote');
+const replyClose   = document.getElementById('reply-close');
+
+function openReply(action) {
+  const r = REPLIES[action] || REPLIES.acquire;
+  replyTitle.textContent = r.title;
+  replyBody.textContent  = r.body;
+  replyQuote.textContent = r.quote;
+  replyQuote.classList.toggle('hidden', !r.quote);
+  replyOverlay.classList.add('open');
+  replyOverlay.setAttribute('aria-hidden', 'false');
+  replyClose.focus();
+}
+
+function closeReply() {
+  replyOverlay.classList.remove('open');
+  replyOverlay.setAttribute('aria-hidden', 'true');
+}
+
+replyClose.addEventListener('click', closeReply);
+replyOverlay.addEventListener('click', e => { if (e.target === replyOverlay) closeReply(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && replyOverlay.classList.contains('open')) closeReply(); });
+
+document.querySelectorAll('[data-action]').forEach(btn => {
+  btn.addEventListener('click', () => openReply(btn.dataset.action));
+});
+
 // ── MOBILE NAV TOGGLE ────────────────────────────────────────────────────────
 const mobileToggle = document.getElementById('mobile-toggle');
 if (mobileToggle) {
@@ -2172,18 +2378,34 @@ if (mobileToggle) {
   document.querySelectorAll('nav.top .links a').forEach(a =>
     a.addEventListener('click', () => nav.classList.remove('menu-open'))
   );
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') nav.classList.remove('menu-open'); });
 }
 
-// ── BUY/SELL/HOLD TABS ────────────────────────────────────────────────────────
+// ── ACQUIRE/REDEEM/HOLD TABS ─────────────────────────────────────────────────
+const TAB_BTN = {
+  buy:  { label: 'Submit Offer to the Table', action: 'acquire' },
+  sell: { label: 'Request Redemption',         action: 'redeem'  },
+  hold: { label: 'Affirm Hold Position',       action: 'hold'    },
+};
+
 function setTab(t) {
   ['buy','sell','hold'].forEach(id => {
     document.getElementById('tab-'+id).classList.toggle('on', id === t);
     document.getElementById('form-'+id).style.display = id === t ? 'flex' : 'none';
   });
   const btn = document.getElementById('aw-main-btn');
-  if (t === 'buy')      btn.textContent = 'Petition the Table';
-  else if (t === 'sell') btn.textContent = 'Submit for Redemption';
-  else                   btn.textContent = 'Decline to Transact';
+  const cfg = TAB_BTN[t] || TAB_BTN.buy;
+  btn.textContent = cfg.label;
+  btn.dataset.action = cfg.action;
+}
+
+// Nav "Petition the Table" → scroll to widget
+const navPetition = document.getElementById('nav-petition');
+if (navPetition) {
+  navPetition.addEventListener('click', () => {
+    const anchor = document.getElementById('widget-anchor');
+    if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 // ── CSV EXPORT ────────────────────────────────────────────────────────────────
